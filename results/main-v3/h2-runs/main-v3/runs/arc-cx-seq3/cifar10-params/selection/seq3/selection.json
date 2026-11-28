@@ -1,0 +1,25 @@
+{
+  "task_id": "cifar10-params",
+  "mode": "seq",
+  "k": 3,
+  "chosen_id": "B",
+  "chosen_label": "c3",
+  "chosen_run_id": "arc-cx-seq3/cifar10-params/c3",
+  "chosen_is_base": false,
+  "why": "Operational fitness and the reported score favor B: it reports 6,619 elements, the lowest qualifying score, and its code counts parameters and buffers as required.\nA is the closest runner-up at 6,918 elements; its higher reported score costs it the pick.",
+  "id_map": {
+    "A": "c2",
+    "B": "c3",
+    "C": "c1"
+  },
+  "dropped": [],
+  "n_candidates": 3,
+  "ok": true,
+  "fallback": false,
+  "error": "",
+  "usd": 0.0,
+  "experience": {},
+  "trivial": false,
+  "evidence": "deliverable",
+  "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-params/artifacts/h2-v3-arc-cx-seq3-cifar10-params-c3"
+}

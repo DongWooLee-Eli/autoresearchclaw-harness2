@@ -1,0 +1,226 @@
+{
+  "task_id": "cifar10-acc",
+  "domain": "training",
+  "k": 3,
+  "seed": null,
+  "status": "ok",
+  "inputs": "282c427d36c482cd",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "arc-cx-agg3/cifar10-acc/base1",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-agg3-cifar10-acc-base1"
+    },
+    {
+      "label": "base2",
+      "run_id": "arc-cx-agg3/cifar10-acc/base2",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-agg3-cifar10-acc-base2"
+    },
+    {
+      "label": "base3",
+      "run_id": "arc-cx-agg3/cifar10-acc/base3",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-agg3-cifar10-acc-base3"
+    }
+  ],
+  "modes": {
+    "seq": {
+      "mode": "seq",
+      "task_id": "cifar10-acc",
+      "k": 3,
+      "finals": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [
+        "dom2",
+        "inv3",
+        "dom3",
+        "c3"
+      ],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- Updated `AGENTS.md` to compare the latest result with the best earlier result before choosing a change. In base2, rewrites 2 and 3 scored below rewrite 1; in base3, rewrite 3 scored below rewrite 2.\n- Added a complete-file and consistency check. Base1\u2019s third rewrite returned only `main.py`, although the task requested complete files for the final response.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- Added the `training-rewrite` skill and its trigger in AGENTS.md. In base2, rewrite 1 scored 0.7800; rewrites 2 and 3 scored 0.7773 and 0.7764. In base3, rewrite 2 improved on rewrite 1, but rewrite 3 changed both batch size and augmentation and scored slightly lower. The skill directs the agent to compare each result with its complete candidate, retain a strong compliant reference, and avoid attributing a result to one setting when several changed.\n- Added an evaluation-contract check to the skill. Base2 rewrite 3 averaged predictions from three checkpoints, including two before training ended, while the task requested the score after training. The check calls for reconciling prediction aggregation with the requested evaluation timing.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Adopted DOM1\u2019s `training-rewrite` skill and its AGENTS.md trigger. Base2\u2019s rewrites 2 and 3 scored below rewrite 1, while base3\u2019s third rewrite scored below its second after changing multiple settings. The skill directs the agent to compare results with the complete code that produced them and avoid attributing a change in score to one setting without evidence. Base2\u2019s third rewrite also averaged predictions from earlier checkpoints, motivating the evaluation-timing check.\n\nIn DOM1\u2019s rollout, the agent opened the skill and the three rewrites scored 0.7507, 0.7778, and 0.7894. INV1 reached 0.7785 on its second rewrite, then fell to 0.7725 on its third. Its always-on edit was not adopted; the retained skill covers the comparison and consistency checks without adding that longer instruction to every turn.",
+          "error": ""
+        },
+        {
+          "label": "inv2",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated the `training-rewrite` skill to reserve output space, check the complete proposed files, and return every requested file. In base1\u2019s third rewrite, the agent returned only `main.py`; in c1, rewrites 2 and 3 returned no changed files. The added check addresses complete final output while keeping the procedure on demand.",
+          "error": ""
+        },
+        {
+          "label": "dom2",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current `training-rewrite` skill already addresses the evidenced issues: base2\u2019s later rewrites scored below its first, and its third rewrite combined predictions from earlier checkpoints. The DOM1 rollout using this skill improved across all three rewrites. The other candidates do not establish a further domain change that the current skill lacks.",
+          "error": ""
+        },
+        {
+          "label": "c2",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Adopted INV2\u2019s addition to the `training-rewrite` skill: reserve output space, check the complete proposed files, and return every requested file in the requested format. In the C1 rollout, rewrites 2 and 3 returned no changed files; in base1, rewrite 3 returned only `main.py`. INV2 returned both files and reached 0.7923 on its third rewrite, though one rollout does not establish that the addition caused the improvement.\n\nDOM1\u2019s skill and its AGENTS.md trigger survive from checkpoint 1. INV1\u2019s longer always-on edit remains dropped; its comparison guidance is covered by the skill. DOM2 proposed KEEP_BASE, so it adds no edit.",
+          "error": ""
+        },
+        {
+          "label": "inv3",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current `training-rewrite` skill already addresses the evidenced workflow failures: base1\u2019s third rewrite omitted a requested file, and c1\u2019s later rewrites returned no changed files. The inv2 and c2 rollouts used the current checkpoint and returned complete rewrites. The evidence does not support a further procedural change.",
+          "error": ""
+        },
+        {
+          "label": "dom3",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current training-rewrite skill addresses the evidenced comparison and evaluation issues in base2 and base3, as well as the incomplete output seen in base1 and c1. The c2 and inv2 rollouts returned complete rewrites across all three iterations; their results do not establish a further domain instruction that the current checkpoint lacks.",
+          "error": ""
+        },
+        {
+          "label": "c3",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current harness retains DOM1\u2019s training-rewrite skill and trigger from round 1, plus INV2\u2019s complete-output check from round 2. INV1\u2019s longer always-on instructions remain dropped; DOM2, DOM3, and INV3 proposed no further edits.\n\nThe retained comparison guidance addresses base2\u2019s decline from 0.7800 on rewrite 1 to 0.7764 on rewrite 3, and the evaluation check addresses base2 rewrite 3\u2019s averaging of predictions from earlier checkpoints. The complete-output guidance addresses base1 rewrite 3 returning only main.py and C1 rewrites 2 and 3 returning no changed files. C2 and INV3 returned complete rewrites with the current harness. The later rollouts do not establish a further change worth adding.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "cifar10-acc",
+        "k": 3,
+        "R": 12,
+        "expected_R": 12,
+        "P": 9,
+        "session_attempts": 9,
+        "expected_P": 9,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "base2",
+          "base3",
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "seq": {
+      "task_id": "cifar10-acc",
+      "mode": "seq",
+      "k": 3,
+      "chosen_id": "C",
+      "chosen_label": "c2",
+      "chosen_run_id": "arc-cx-seq3/cifar10-acc/c2",
+      "chosen_is_base": false,
+      "why": "OPERATIONAL FITNESS decides this: C reports the highest validation accuracy, 0.7844, while its code follows the specified split, training limit, and output format.\nA is the closest runner-up, with a reported validation accuracy of 0.7771.",
+      "id_map": {
+        "A": "c3",
+        "B": "c1",
+        "C": "c2"
+      },
+      "dropped": [],
+      "n_candidates": 3,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": false,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-28T12:16:08.333504+00:00",
+      "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-seq3-cifar10-acc-c2",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "ee25a545db0f9629"
+    }
+  },
+  "errors": []
+}

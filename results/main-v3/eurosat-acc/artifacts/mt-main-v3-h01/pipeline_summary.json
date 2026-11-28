@@ -1,0 +1,13 @@
+{
+  "run_id": "rc-20261128-134516-99215b",
+  "stages_executed": 2,
+  "stages_done": 2,
+  "stages_paused": 0,
+  "stages_blocked": 0,
+  "stages_failed": 0,
+  "degraded": false,
+  "from_stage": 12,
+  "final_stage": 13,
+  "final_status": "done",
+  "generated": "2026-11-28T13:52:40+00:00"
+}

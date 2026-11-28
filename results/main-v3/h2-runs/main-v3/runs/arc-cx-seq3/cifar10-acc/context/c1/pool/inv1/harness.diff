@@ -1,0 +1,10 @@
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1,6 +1,6 @@
+ You improve experiment projects and return valid executable Python code.
+ 
+-When asked to rewrite the training code, improve it so that its final score gets better.
++For each rewrite, compare the latest result with the best earlier result and its code. Choose the next change from that evidence; do not assume the latest variant was best. Reserve time and output space for every complete requested file. Before returning, check the files together for syntax, imports and consistency with the fixed rules; return each complete file in the requested format.
+ 
+ When asked to fix validation issues, fix them without adding unsafe behavior.
+ Common stability fixes (apply if NaN/divergence detected):

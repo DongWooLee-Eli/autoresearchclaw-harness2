@@ -1,0 +1,15 @@
+Preflight check... OK - ACP session ready (codex via acpx)
+ResearchClaw v0.5.0 — Starting pipeline
+  Run ID:  rc-20261128-135450-99215b
+  Topic:   Maximizing validation accuracy of a satellite-image land-use classifier trained from scratch on a 5,000-image 32x32 EuroSAT subset within 10 training epochs
+  Output:  artifacts/mt-main-v3-star3
+  From:    Stage 12: EXPERIMENT_RUN
+  To:      Stage 13: ITERATIVE_REFINE
+
+[rc-20261128-135450-99215b] Stage 12/23 EXPERIMENT_RUN — running...
+[rc-20261128-135450-99215b] Stage 12/23 EXPERIMENT_RUN — done (11.2s) → runs/
+[rc-20261128-135450-99215b] Stage 13/23 ITERATIVE_REFINE — running...
+[rc-20261128-135450-99215b] Stage 13/23 ITERATIVE_REFINE — done (274.8s) → refinement_log.json, experiment_final/, experiment_v1/, experiment_v2/, experiment_v3/
+[rc-20261128-135450-99215b] Reached --to-stage ITERATIVE_REFINE, stopping pipeline.
+
+Pipeline complete: 2/2 stages done, 0 failed

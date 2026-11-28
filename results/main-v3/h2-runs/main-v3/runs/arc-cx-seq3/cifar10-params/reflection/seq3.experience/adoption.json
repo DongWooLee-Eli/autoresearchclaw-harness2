@@ -1,0 +1,9 @@
+{
+  "chosen_label": "c3",
+  "candidate_ids": {
+    "A": "c2",
+    "B": "c3",
+    "C": "c1"
+  },
+  "reason": "Operational fitness and the reported score favor B: it reports 6,619 elements, the lowest qualifying score, and its code counts parameters and buffers as required.\nA is the closest runner-up at 6,918 elements; its higher reported score costs it the pick."
+}

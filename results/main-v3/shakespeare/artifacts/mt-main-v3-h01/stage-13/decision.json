@@ -1,0 +1,23 @@
+{
+  "stage_id": "13-iterative_refine",
+  "run_id": "rc-20261128-134446-7744e2",
+  "status": "done",
+  "decision": "proceed",
+  "output_artifacts": [
+    "refinement_log.json",
+    "experiment_final/",
+    "experiment_v1/",
+    "experiment_v2/",
+    "experiment_v3/"
+  ],
+  "evidence_refs": [
+    "stage-13/refinement_log.json",
+    "stage-13/experiment_final/",
+    "stage-13/experiment_v1/",
+    "stage-13/experiment_v2/",
+    "stage-13/experiment_v3/"
+  ],
+  "error": null,
+  "ts": "2026-11-28T14:09:07+00:00",
+  "next_stage": 14
+}

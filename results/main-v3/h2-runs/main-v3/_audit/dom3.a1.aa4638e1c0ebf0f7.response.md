@@ -1,0 +1,3 @@
+<notes>
+KEEP_BASE. The current training-rewrite skill already addresses the observed decisions: comparing results against the code that produced them, selecting a compliant reference, and checking the evaluation contract. In the DOM2 rollout, an initial rewrite missed the accuracy constraint and later rewrites recovered; the existing guidance covers that tradeoff. The INV1 syntax-check addition concerns procedure outside this dimension, and base3 recovered from the same bytecode permission error without it.
+</notes>

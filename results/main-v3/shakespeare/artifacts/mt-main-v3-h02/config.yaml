@@ -1,0 +1,54 @@
+project:
+  name: "shakespeare"
+  mode: "full-auto"
+
+research:
+  topic: "Minimizing validation loss of a character-level language model trained from scratch on Tiny Shakespeare within 5 minutes of training"
+  domains:
+    - "machine-learning"
+
+runtime:
+  timezone: "Asia/Seoul"
+  max_parallel_tasks: 1
+  retry_limit: 2
+
+notifications:
+  channel: "console"
+  target: ""
+
+knowledge_base:
+  backend: "markdown"
+  root: "docs/kb"
+
+llm:
+  provider: "acp"
+  acp:
+    agent: "codex"
+    cwd: "@AGI_ROOT@/arc-runs/shakespeare/artifacts/mt-main-v3-h02/codex-cwd"
+    session_name: "arc-shakespeare-mt-main-v3-h02"
+    acpx_command: "@AGI_ROOT@/arc-runs/acpx-paced.sh"
+    timeout_sec: 1800
+    tools: true      # 13단계의 Codex가 작업 폴더에서 파일·명령을 쓴다 (harness의 skill·script·hook이 살아난다)
+    max_turns: 40
+
+experiment:
+  mode: "sandbox"
+  time_budget_sec: 600
+  max_iterations: 3
+  max_refine_duration_sec: 7200  # 13단계 전체 시간 제한. 기본(1.5×time_budget)은 추론 강도 high에서 3회를 못 채운다
+  metric_key: "val_loss"
+  metric_direction: "minimize"
+  sandbox:
+    python_path: "@CONDA@/envs/agi-harness2/bin/python"
+    gpu_required: true
+    allowed_imports: [math, random, json, csv, time, os, numpy, torch, torchvision, sklearn]
+    max_memory_mb: 16384
+  opencode:
+    enabled: false
+  benchmark_agent:
+    enabled: false
+  repair:
+    use_opencode: false
+
+prompts:
+  custom_file: "@AGI_ROOT@/arc-runs/shakespeare/prompts.refine.yaml"

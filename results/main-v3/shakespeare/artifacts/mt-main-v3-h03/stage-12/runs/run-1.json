@@ -1,0 +1,13 @@
+{
+  "run_id": "run-1",
+  "task_id": "sandbox-main",
+  "status": "completed",
+  "metrics": {
+    "val_loss": 1.4182
+  },
+  "elapsed_sec": 304.7850106302649,
+  "stdout": "step 500 76s train_loss 1.8286\nstep 1000 152s train_loss 1.4758\nstep 1500 229s train_loss 1.3257\n{\"val_loss\": 1.4182, \"steps\": 1962, \"params_M\": 10.79}\nval_loss: 1.4182\n",
+  "stderr": "",
+  "timed_out": false,
+  "completed_at": "2026-11-28T14:37:25+00:00"
+}

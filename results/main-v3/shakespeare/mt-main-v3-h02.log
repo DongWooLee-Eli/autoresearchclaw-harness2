@@ -1,0 +1,15 @@
+Preflight check... OK - ACP session ready (codex via acpx)
+ResearchClaw v0.5.0 — Starting pipeline
+  Run ID:  rc-20261128-140926-7744e2
+  Topic:   Minimizing validation loss of a character-level language model trained from scratch on Tiny Shakespeare within 5 minutes of training
+  Output:  artifacts/mt-main-v3-h02
+  From:    Stage 12: EXPERIMENT_RUN
+  To:      Stage 13: ITERATIVE_REFINE
+
+[rc-20261128-140926-7744e2] Stage 12/23 EXPERIMENT_RUN — running...
+[rc-20261128-140926-7744e2] Stage 12/23 EXPERIMENT_RUN — done (308.0s) → runs/
+[rc-20261128-140926-7744e2] Stage 13/23 ITERATIVE_REFINE — running...
+[rc-20261128-140926-7744e2] Stage 13/23 ITERATIVE_REFINE — done (1045.5s) → refinement_log.json, experiment_final/, experiment_v1/, experiment_v2/, experiment_v3/
+[rc-20261128-140926-7744e2] Reached --to-stage ITERATIVE_REFINE, stopping pipeline.
+
+Pipeline complete: 2/2 stages done, 0 failed

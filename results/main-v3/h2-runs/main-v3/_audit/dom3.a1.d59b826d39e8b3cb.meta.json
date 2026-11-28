@@ -1,0 +1,11 @@
+{
+  "label": "dom3.a1",
+  "ok": true,
+  "channel": "opencode",
+  "model": "codex-cli/gpt-6.1-terra",
+  "effort": "high",
+  "attempts": 1,
+  "wall_s": 24.4,
+  "cost_usd": 0.0,
+  "error": ""
+}

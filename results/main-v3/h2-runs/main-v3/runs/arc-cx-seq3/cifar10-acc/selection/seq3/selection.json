@@ -1,0 +1,25 @@
+{
+  "task_id": "cifar10-acc",
+  "mode": "seq",
+  "k": 3,
+  "chosen_id": "C",
+  "chosen_label": "c2",
+  "chosen_run_id": "arc-cx-seq3/cifar10-acc/c2",
+  "chosen_is_base": false,
+  "why": "OPERATIONAL FITNESS decides this: C reports the highest validation accuracy, 0.7844, while its code follows the specified split, training limit, and output format.\nA is the closest runner-up, with a reported validation accuracy of 0.7771.",
+  "id_map": {
+    "A": "c3",
+    "B": "c1",
+    "C": "c2"
+  },
+  "dropped": [],
+  "n_candidates": 3,
+  "ok": true,
+  "fallback": false,
+  "error": "",
+  "usd": 0.0,
+  "experience": {},
+  "trivial": false,
+  "evidence": "deliverable",
+  "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-seq3-cifar10-acc-c2"
+}

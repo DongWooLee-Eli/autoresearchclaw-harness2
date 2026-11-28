@@ -1,0 +1,1 @@
+{"tasks": [{"id": "train", "name": "single training run", "depends_on": [], "gpu_count": 1, "estimated_minutes": 5, "priority": 1}]}

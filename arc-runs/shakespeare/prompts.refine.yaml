@@ -1,0 +1,46 @@
+blocks:
+  dataset_guidance: &rules |
+
+    ## Fixed task rules (MANDATORY; overrides any other dataset instruction)
+    This experiment runs directly on a host machine, NOT in Docker.
+    - Data: the text file @AGI_ROOT@/agi-harness2/shakespeare/data/input.txt, character-level with the same vocabulary as the current main.py. Already on disk; no downloads.
+    - Split (contiguous): first 90% train, next 5% validation, last 5% test. Never read or use the last 5% in any way. Never train on validation text.
+    - Training loop time is fixed: TIME_BUDGET = 300 seconds (do not raise it). main.py performs ONE training run on one RTX 3090.
+    - No pretrained weights, no external data.
+    - Score (lower is better): mean next-character cross-entropy over the whole validation part, computed exactly as val_loss() in the current main.py (non-overlapping windows; the window length may follow the model's context length). Print it on the last line as: val_loss: <value>
+  setup_script_guidance: *rules
+  network_disabled_guidance: *rules
+sub_prompts:
+  iterative_improve:
+    system: "Use ```filename:xxx.py format for each file you return."
+    user: |
+      Rewrite request for the training code below.
+      Return the improved files using ```filename:xxx.py format for each file. The entry point must stay main.py.
+      Primary metric key: {metric_key}
+      Metric direction: {metric_direction}
+      Task: {topic}
+      {exp_plan_anchor}{condition_coverage_hint}
+      FIXED TASK RULES (never change):
+      - Data: the text file @AGI_ROOT@/agi-harness2/shakespeare/data/input.txt, character-level with the same vocabulary as the current main.py. Already on disk; no downloads.
+      - Split (contiguous): first 90% train, next 5% validation, last 5% test. Never read or use the last 5% in any way. Never train on validation text.
+      - Training loop time is fixed: TIME_BUDGET = 300 seconds (do not raise it). main.py performs ONE training run on one RTX 3090.
+      - No pretrained weights, no external data.
+      - Score (lower is better): mean next-character cross-entropy over the whole validation part, computed exactly as val_loss() in the current main.py (non-overlapping windows; the window length may follow the model's context length). Print it on the last line as: val_loss: <value>
+      WHAT YOU MAY CHANGE: anything else - model architecture and size, context length, optimizer, learning-rate schedule, batch size, regularization, mixed precision, compilation.
+      The returned code must not use subprocess, os.system, eval, exec, or any network/shell calls.
+      Commands you run yourself are for short checks only (well under a minute each). Never train models yourself to compare settings: the pipeline runs the returned code and measures it.
+
+      Current project files:
+      {files_context}
+      Run summaries (JSON):
+      {run_summaries}
+  iterative_repair:
+    system: "Use ```filename:xxx.py format for each file you return."
+    user: |
+      Fix all validation issues in main.py and return corrected Python code only.
+
+      ## Validation Issues
+      {issue_text}
+
+      ## All Project Files
+      {all_files_ctx}

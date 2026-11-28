@@ -1,0 +1,230 @@
+{
+  "task_id": "cifar10-params",
+  "domain": "training",
+  "k": 3,
+  "seed": null,
+  "status": "ok",
+  "inputs": "0e2b03f5babbda16",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "arc-cx-agg3/cifar10-params/base1",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-params/artifacts/h2-v3-arc-cx-agg3-cifar10-params-base1"
+    },
+    {
+      "label": "base2",
+      "run_id": "arc-cx-agg3/cifar10-params/base2",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-params/artifacts/h2-v3-arc-cx-agg3-cifar10-params-base2"
+    },
+    {
+      "label": "base3",
+      "run_id": "arc-cx-agg3/cifar10-params/base3",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-params/artifacts/h2-v3-arc-cx-agg3-cifar10-params-base3"
+    }
+  ],
+  "modes": {
+    "seq": {
+      "mode": "seq",
+      "task_id": "cifar10-params",
+      "k": 3,
+      "finals": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [
+        "dom1",
+        "c1",
+        "inv2",
+        "dom2",
+        "c2",
+        "inv3",
+        "dom3",
+        "c3"
+      ],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated the `training-rewrite` skill with a bounded syntax-check fallback. In base3, turn 3, `py_compile` failed because it could not write bytecode; the agent successfully checked both files with `ast.parse` afterward. The skill now makes that recovery explicit and avoids repeating the write-dependent check.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All three trajectories improved the measured score while satisfying the reported validation constraint. The current training-rewrite skill already directs the agent to compare measured candidates, preserve useful changes, and check the evaluation contract; the evidence does not support a further domain-specific edit.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. No edits were made to the current harness.\n\nThe DOM candidate made no harness changes. Its rollout reached 30,634 parameters at 0.5296 validation accuracy, while the three base rollouts reached 8,869, 8,869, and 6,912 parameters with validation accuracy above 0.50.\n\nThe INV candidate\u2019s syntax-check fallback is dropped. In base3, turn 3, the agent recovered from a bytecode permission error by using `ast.parse` without that instruction. The INV rollout used `ast.parse` directly, but did not demonstrate a recurrence of the permission failure or establish that the added guidance improved the outcome.",
+          "error": ""
+        },
+        {
+          "label": "inv2",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current skill already covers comparing measured candidates, checking the evaluation contract, and returning complete files. In base3, turn 3, the agent recovered from a bytecode permission error using `ast.parse` without additional guidance. The INV candidate added that fallback, but its rollout did not show a recurrence of the error or establish an improvement. The C1 and DOM candidates made no harness changes.",
+          "error": ""
+        },
+        {
+          "label": "dom2",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current training-rewrite skill already covers the evidence-backed decisions: compare each result with the code that produced it, use the strongest compliant candidate, and treat a new change as a hypothesis. In the DOM candidate rollout, the first rewrite missed the accuracy constraint and later rewrites recovered; the existing guidance addresses that tradeoff without adding task-specific settings. The INV candidate\u2019s syntax-check fallback addresses a procedure outside this dimension, and base3 recovered from that error without it.",
+          "error": ""
+        },
+        {
+          "label": "c2",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current training-rewrite skill survives unchanged. In the C1 rollout, it guided successive reductions to 8,967 parameters at 0.5396 validation accuracy; DOM2 and INV2 also reached compliant results with the same harness.\n\nThe INV1 syntax-check fallback remains dropped. Both base3 and INV2 recovered from a bytecode permission error with `ast.parse` without that instruction. C1, DOM1, DOM2 and INV2 proposed no harness edits, so there are no other candidate edits to restore or drop.",
+          "error": ""
+        },
+        {
+          "label": "inv3",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current rewrite skill already covers comparing measured results, checking the evaluation contract, and returning complete files.\n\nThe bytecode permission error recurred in base3 and INV2, but both runs recovered with `ast.parse` without added guidance. INV1\u2019s fallback did not demonstrate an improvement. The other candidates made no harness changes.",
+          "error": ""
+        },
+        {
+          "label": "dom3",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current training-rewrite skill already addresses the observed decisions: comparing results against the code that produced them, selecting a compliant reference, and checking the evaluation contract. In the DOM2 rollout, an initial rewrite missed the accuracy constraint and later rewrites recovered; the existing guidance covers that tradeoff. The INV1 syntax-check addition concerns procedure outside this dimension, and base3 recovered from the same bytecode permission error without it.",
+          "error": ""
+        },
+        {
+          "label": "c3",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current `training-rewrite` skill survives unchanged. In base3, the agent reduced the measured score from 29,932 to 6,912 parameters while retaining 0.5417 validation accuracy; the current skill already guides comparison of measured candidates and verification of the evaluation contract.\n\nINV1\u2019s proposed syntax-check fallback remains dropped. In base3 and INV2, the agent recovered from a bytecode permission error with `ast.parse` without that instruction. INV1\u2019s rollout did not establish an improvement from adding it. C1, C2, DOM1\u20133, and INV2\u20133 made no harness edits, so there are no other changes to restore or drop.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "cifar10-params",
+        "k": 3,
+        "R": 12,
+        "expected_R": 12,
+        "P": 9,
+        "session_attempts": 9,
+        "expected_P": 9,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "base2",
+          "base3",
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "seq": {
+      "task_id": "cifar10-params",
+      "mode": "seq",
+      "k": 3,
+      "chosen_id": "B",
+      "chosen_label": "c3",
+      "chosen_run_id": "arc-cx-seq3/cifar10-params/c3",
+      "chosen_is_base": false,
+      "why": "Operational fitness and the reported score favor B: it reports 6,619 elements, the lowest qualifying score, and its code counts parameters and buffers as required.\nA is the closest runner-up at 6,918 elements; its higher reported score costs it the pick.",
+      "id_map": {
+        "A": "c2",
+        "B": "c3",
+        "C": "c1"
+      },
+      "dropped": [],
+      "n_candidates": 3,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": false,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-28T12:55:44.769200+00:00",
+      "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-params/artifacts/h2-v3-arc-cx-seq3-cifar10-params-c3",
+      "chosen_tree_is_base": true,
+      "harness_fingerprint": "ee25a545db0f9629"
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,9 @@
+{
+  "chosen_label": "c1",
+  "candidate_ids": {
+    "A": "c2",
+    "B": "c1",
+    "C": "c3"
+  },
+  "reason": "Operational fitness decides: B reports the lowest step count, 106, while following the fixed data, split, batch, and stopping rules.\nA is the closest runner-up at 117 steps; its reported result is higher than B\u2019s."
+}

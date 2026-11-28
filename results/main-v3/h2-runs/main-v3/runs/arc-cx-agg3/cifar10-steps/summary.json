@@ -1,0 +1,231 @@
+{
+  "task_id": "cifar10-steps",
+  "domain": "training",
+  "k": 3,
+  "seed": null,
+  "status": "ok",
+  "inputs": "fee35ae7f28584d1",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "arc-cx-agg3/cifar10-steps/base1",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-steps/artifacts/h2-v3-arc-cx-agg3-cifar10-steps-base1"
+    },
+    {
+      "label": "base2",
+      "run_id": "arc-cx-agg3/cifar10-steps/base2",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-steps/artifacts/h2-v3-arc-cx-agg3-cifar10-steps-base2"
+    },
+    {
+      "label": "base3",
+      "run_id": "arc-cx-agg3/cifar10-steps/base3",
+      "run_dir": "@AGI_ROOT@/arc-runs/cifar10-steps/artifacts/h2-v3-arc-cx-agg3-cifar10-steps-base3"
+    }
+  ],
+  "modes": {
+    "seq": {
+      "mode": "seq",
+      "task_id": "cifar10-steps",
+      "k": 3,
+      "finals": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [
+        "inv1",
+        "dom1",
+        "c1",
+        "inv2",
+        "dom2",
+        "c2",
+        "inv3",
+        "dom3",
+        "c3"
+      ],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All three rollouts invoked the existing `training-rewrite` skill, returned complete files, and improved on their starting scores. Their later rewrites used prior results and performed syntax checks; the evidence does not establish a procedural change that the current harness does not already address.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All three trajectories improved their measured scores, and each used more frequent validation in later rewrites. The existing training-rewrite skill already addresses comparison with prior results, evaluation timing, fixed rules, and complete returned files. The evidence does not support an additional domain rule without duplicating that guidance.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. Both round 1 candidates leave the harness unchanged, so no candidate edits were adopted or dropped.\n\nThe base rollouts improved their measured scores from 370 to 213 steps, 370 to 182, and 360 to 114. The candidate rollouts also improved, from 310 to 143 and 370 to 194. Later rewrites adjusted validation frequency, which the existing training-rewrite skill already addresses through its guidance on evaluation timing, prior results, and compute limits. The evidence does not support an additional harness change.",
+          "error": ""
+        },
+        {
+          "label": "inv2",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All three earlier candidates left the checkpoint unchanged. Their rollouts, like the base rollouts, used prior measurements and produced improved scores; the existing `training-rewrite` skill already covers selecting a measured reference, checking evaluation timing, and returning complete files. The evidence does not support an additional procedural change.",
+          "error": ""
+        },
+        {
+          "label": "dom2",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The base and candidate rollouts improved their measured scores, and later rewrites adjusted validation frequency using prior results. The existing `training-rewrite` skill already covers the relevant metric, evaluation timing, compute limits, and comparison with prior runs. The evidence does not support an additional domain rule.",
+          "error": ""
+        },
+        {
+          "label": "c2",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current harness remains unchanged. Round 1\u2019s INV and DOM candidates, checkpoint 1, and round 2\u2019s INV and DOM candidates made no harness edits, so there are no candidate edits to drop or restore.\n\nThe checkpoint 1 rollout improved from 360 to 106 steps by refining validation timing; its final broader validation schedule scored 107. Round 2\u2019s DOM rollout improved from 370 to 170 steps, while its later changes scored 200; the INV rollout improved from 370 to 188, and its later validation schedule also scored 188. These results support the existing training-rewrite skill\u2019s guidance to use measured candidates, consider evaluation timing and treat changes as hypotheses, but do not establish a need for another rule.",
+          "error": ""
+        },
+        {
+          "label": "inv3",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All six candidate diffs are empty. The base and candidate rollouts used the existing training-rewrite skill and improved their measured scores. Later rewrites adjusted evaluation timing, with mixed results: for example, c1 improved from 110 to 106 steps before a broader schedule scored 107. The current skill already directs the agent to compare measured candidates, consider evaluation timing and check complete returned files. The evidence does not support an additional procedural change.",
+          "error": ""
+        },
+        {
+          "label": "dom3",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. All six earlier candidates left the harness unchanged. Their rollouts and the base rollouts improved measured scores, while later validation-schedule changes sometimes improved and sometimes regressed. The existing training-rewrite skill already covers measured reference selection, evaluation timing, compute limits, and uncertainty; the evidence does not support another domain rule.",
+          "error": ""
+        },
+        {
+          "label": "c3",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The current harness remains unchanged. The INV and DOM candidates in rounds 1, 2, and 3, and checkpoints 1 and 2, made no harness edits, so no round\u2019s edits need to be dropped or restored.\n\nThe checkpoint 2 rollout improved from 370 to 117 steps across its measured rewrites. Earlier rollouts show mixed results from denser validation: checkpoint 1 improved from 110 to 106 steps, while its broader schedule scored 107; base3 improved from 120 to 114 before a broader schedule scored 120. The existing training-rewrite skill already directs the agent to compare measured code, consider evaluation timing and elapsed time, and treat changes as hypotheses. The evidence does not support adding another rule.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "cifar10-steps",
+        "k": 3,
+        "R": 12,
+        "expected_R": 12,
+        "P": 9,
+        "session_attempts": 9,
+        "expected_P": 9,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "base2",
+          "base3",
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "seq": {
+      "task_id": "cifar10-steps",
+      "mode": "seq",
+      "k": 3,
+      "chosen_id": "B",
+      "chosen_label": "c1",
+      "chosen_run_id": "arc-cx-seq3/cifar10-steps/c1",
+      "chosen_is_base": false,
+      "why": "Operational fitness decides: B reports the lowest step count, 106, while following the fixed data, split, batch, and stopping rules.\nA is the closest runner-up at 117 steps; its reported result is higher than B\u2019s.",
+      "id_map": {
+        "A": "c2",
+        "B": "c1",
+        "C": "c3"
+      },
+      "dropped": [],
+      "n_candidates": 3,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": false,
+      "evidence": "deliverable",
+      "selected_at": "2026-11-28T13:44:09.304657+00:00",
+      "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-steps/artifacts/h2-v3-arc-cx-seq3-cifar10-steps-c1",
+      "chosen_tree_is_base": true,
+      "harness_fingerprint": "ee25a545db0f9629"
+    }
+  },
+  "errors": []
+}

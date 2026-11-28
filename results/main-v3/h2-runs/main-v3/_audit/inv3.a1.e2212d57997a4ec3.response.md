@@ -1,0 +1,3 @@
+<notes>
+KEEP_BASE. All six candidate diffs are empty. The base and candidate rollouts used the existing training-rewrite skill and improved their measured scores. Later rewrites adjusted evaluation timing, with mixed results: for example, c1 improved from 110 to 106 steps before a broader schedule scored 107. The current skill already directs the agent to compare measured candidates, consider evaluation timing and check complete returned files. The evidence does not support an additional procedural change.
+</notes>

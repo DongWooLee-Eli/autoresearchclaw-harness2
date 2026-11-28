@@ -1,0 +1,3 @@
+<notes>
+KEEP_BASE. The current training-rewrite skill already covers the evidence-backed decisions: compare each result with the code that produced it, use the strongest compliant candidate, and treat a new change as a hypothesis. In the DOM candidate rollout, the first rewrite missed the accuracy constraint and later rewrites recovered; the existing guidance addresses that tradeoff without adding task-specific settings. The INV candidate’s syntax-check fallback addresses a procedure outside this dimension, and base3 recovered from that error without it.
+</notes>

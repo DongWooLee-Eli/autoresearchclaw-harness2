@@ -1,0 +1,54 @@
+project:
+  name: "cifar10-acc"
+  mode: "full-auto"
+
+research:
+  topic: "Maximizing validation accuracy of an image classifier trained from scratch on a 5,000-image CIFAR-10 subset within 10 training epochs"
+  domains:
+    - "machine-learning"
+
+runtime:
+  timezone: "Asia/Seoul"
+  max_parallel_tasks: 1
+  retry_limit: 2
+
+notifications:
+  channel: "console"
+  target: ""
+
+knowledge_base:
+  backend: "markdown"
+  root: "docs/kb"
+
+llm:
+  provider: "acp"
+  acp:
+    agent: "codex"
+    cwd: "@AGI_ROOT@/arc-runs/cifar10-acc/artifacts/h2-v3-arc-cx-seq3-cifar10-acc-dom3/codex-cwd"
+    session_name: "arc-cifar10-acc-h2-v3-arc-cx-seq3-cifar10-acc-dom3"
+    acpx_command: "@AGI_ROOT@/arc-runs/acpx-paced.sh"
+    timeout_sec: 1800
+    tools: true      # 13단계의 Codex가 작업 폴더에서 파일·명령을 쓴다 (harness의 skill·script·hook이 살아난다)
+    max_turns: 40
+
+experiment:
+  mode: "sandbox"
+  time_budget_sec: 300
+  max_iterations: 3
+  max_refine_duration_sec: 7200  # 13단계 전체 시간 제한. 기본(1.5×time_budget)은 추론 강도 high에서 3회를 못 채운다
+  metric_key: "val_acc"
+  metric_direction: "maximize"
+  sandbox:
+    python_path: "@CONDA@/envs/agi-harness2/bin/python"
+    gpu_required: true
+    allowed_imports: [math, random, json, csv, time, os, numpy, torch, torchvision, sklearn]
+    max_memory_mb: 16384
+  opencode:
+    enabled: false
+  benchmark_agent:
+    enabled: false
+  repair:
+    use_opencode: false
+
+prompts:
+  custom_file: "@AGI_ROOT@/arc-runs/cifar10-acc/prompts.refine.yaml"

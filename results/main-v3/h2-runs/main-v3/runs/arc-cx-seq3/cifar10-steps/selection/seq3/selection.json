@@ -1,0 +1,25 @@
+{
+  "task_id": "cifar10-steps",
+  "mode": "seq",
+  "k": 3,
+  "chosen_id": "B",
+  "chosen_label": "c1",
+  "chosen_run_id": "arc-cx-seq3/cifar10-steps/c1",
+  "chosen_is_base": false,
+  "why": "Operational fitness decides: B reports the lowest step count, 106, while following the fixed data, split, batch, and stopping rules.\nA is the closest runner-up at 117 steps; its reported result is higher than B\u2019s.",
+  "id_map": {
+    "A": "c2",
+    "B": "c1",
+    "C": "c3"
+  },
+  "dropped": [],
+  "n_candidates": 3,
+  "ok": true,
+  "fallback": false,
+  "error": "",
+  "usd": 0.0,
+  "experience": {},
+  "trivial": false,
+  "evidence": "deliverable",
+  "chosen_run_dir": "@AGI_ROOT@/arc-runs/cifar10-steps/artifacts/h2-v3-arc-cx-seq3-cifar10-steps-c1"
+}

@@ -1,0 +1,14 @@
+# 데이터 (arc-runs/prepare-data.py가 받는다)
+/agi-harness2/
+/*.pdf
+# 실행하면 생기는 것. 최종 실험 결과는 results/에 사본으로 둔다
+/arc-runs/*/artifacts/
+/arc-runs/h2-runs/
+/arc-runs/*/*.log
+/arc-runs/*/config.refine.*
+/arc-runs/*/.researchclaw_cache/
+/arc-runs/*/docs/
+/arc-runs/*/.acpxrc.json
+/AutoResearchClaw/.git.inner/
+__pycache__/
+*.pyc

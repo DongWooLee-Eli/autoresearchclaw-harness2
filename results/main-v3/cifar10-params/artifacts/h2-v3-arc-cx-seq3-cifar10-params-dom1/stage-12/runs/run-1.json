@@ -1,0 +1,14 @@
+{
+  "run_id": "run-1",
+  "task_id": "sandbox-main",
+  "status": "completed",
+  "metrics": {
+    "val_acc": 0.5335,
+    "params": 60362.0
+  },
+  "elapsed_sec": 20.10300622601062,
+  "stdout": "epoch 0 train_loss 2.0114 val_acc 0.3698\nepoch 1 train_loss 1.2449 val_acc 0.4302\nepoch 2 train_loss 1.6737 val_acc 0.4085\nepoch 3 train_loss 1.2792 val_acc 0.4726\nepoch 4 train_loss 1.2859 val_acc 0.4867\nepoch 5 train_loss 1.3228 val_acc 0.5224\nepoch 6 train_loss 1.1264 val_acc 0.5304\nepoch 7 train_loss 1.5668 val_acc 0.5343\nepoch 8 train_loss 0.7601 val_acc 0.5265\nepoch 9 train_loss 0.9356 val_acc 0.5335\n{\"val_acc\": 0.5335, \"n_params\": 60362}\nval_acc: 0.5335\nparams: 60362\n",
+  "stderr": "",
+  "timed_out": false,
+  "completed_at": "2026-11-28T12:28:50+00:00"
+}

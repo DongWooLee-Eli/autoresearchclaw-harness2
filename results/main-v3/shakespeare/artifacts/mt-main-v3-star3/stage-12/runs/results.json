@@ -1,0 +1,6 @@
+{
+  "source": "stdout_parsed",
+  "metrics": {
+    "val_loss": 1.4149
+  }
+}

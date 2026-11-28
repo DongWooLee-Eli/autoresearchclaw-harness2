@@ -1,0 +1,14 @@
+{
+  "run_id": "run-1",
+  "task_id": "sandbox-main",
+  "status": "completed",
+  "metrics": {
+    "val_acc": 0.5102,
+    "steps": 370.0
+  },
+  "elapsed_sec": 37.70828996133059,
+  "stdout": "step 10 train_loss 2.2707 val_acc 0.1651\nstep 20 train_loss 2.2213 val_acc 0.2103\nstep 30 train_loss 2.0534 val_acc 0.2755\nstep 40 train_loss 2.0565 val_acc 0.2707\nstep 50 train_loss 1.9274 val_acc 0.3182\nstep 60 train_loss 1.8358 val_acc 0.3479\nstep 70 train_loss 1.8817 val_acc 0.3431\nstep 80 train_loss 1.9553 val_acc 0.3699\nstep 90 train_loss 1.7974 val_acc 0.3586\nstep 100 train_loss 1.6701 val_acc 0.3754\nstep 110 train_loss 1.6872 val_acc 0.4088\nstep 120 train_loss 1.7081 val_acc 0.4193\nstep 130 train_loss 1.7154 val_acc 0.3892\nstep 140 train_loss 1.4598 val_acc 0.4206\nstep 150 train_loss 1.4352 val_acc 0.4028\nstep 160 train_loss 1.6926 val_acc 0.4158\nstep 170 train_loss 1.2755 val_acc 0.4395\nstep 180 train_loss 1.4147 val_acc 0.4424\nstep 190 train_loss 1.5236 val_acc 0.4403\nstep 200 train_loss 1.4085 val_acc 0.4556\nstep 210 train_loss 1.4963 val_acc 0.4712\nstep 220 train_loss 1.7587 val_acc 0.4746\nstep 230 train_loss 1.4923 val_acc 0.4610\nstep 240 train_loss 1.6630 val_acc 0.4041\nstep 250 train_loss 1.3160 val_acc 0.4688\nstep 260 train_loss 1.3347 val_acc 0.4653\nstep 270 train_loss 1.4769 val_acc 0.4524\nstep 280 train_loss 1.4002 val_acc 0.4745\nstep 290 train_loss 1.3257 val_acc 0.4878\nstep 300 train_loss 1.1913 val_acc 0.4842\nstep 310 train_loss 1.4437 val_acc 0.4964\nstep 320 train_loss 1.2843 val_acc 0.4734\nstep 330 train_loss 1.2652 val_acc 0.4718\nstep 340 train_loss 1.2580 val_acc 0.4653\nstep 350 train_loss 1.1844 val_acc 0.4800\nstep 360 train_loss 1.0824 val_acc 0.4985\nstep 370 train_loss 1.0920 val_acc 0.5102\n{\"val_acc\": 0.5102, \"steps\": 370}\nval_acc: 0.5102\nsteps: 370\n",
+  "stderr": "",
+  "timed_out": false,
+  "completed_at": "2026-11-28T13:23:07+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "chosen_label": "c2",
+  "candidate_ids": {
+    "A": "c3",
+    "B": "c1",
+    "C": "c2"
+  },
+  "reason": "OPERATIONAL FITNESS decides this: C reports the highest validation accuracy, 0.7844, while its code follows the specified split, training limit, and output format.\nA is the closest runner-up, with a reported validation accuracy of 0.7771."
+}

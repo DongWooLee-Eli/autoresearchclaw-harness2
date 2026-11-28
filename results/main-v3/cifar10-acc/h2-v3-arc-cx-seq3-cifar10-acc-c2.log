@@ -1,0 +1,15 @@
+Preflight check... OK - ACP session ready (codex via acpx)
+ResearchClaw v0.5.0 — Starting pipeline
+  Run ID:  rc-20261128-115335-6e0918
+  Topic:   Maximizing validation accuracy of an image classifier trained from scratch on a 5,000-image CIFAR-10 subset within 10 training epochs
+  Output:  artifacts/h2-v3-arc-cx-seq3-cifar10-acc-c2
+  From:    Stage 12: EXPERIMENT_RUN
+  To:      Stage 13: ITERATIVE_REFINE
+
+[rc-20261128-115335-6e0918] Stage 12/23 EXPERIMENT_RUN — running...
+[rc-20261128-115335-6e0918] Stage 12/23 EXPERIMENT_RUN — done (22.1s) → runs/
+[rc-20261128-115335-6e0918] Stage 13/23 ITERATIVE_REFINE — running...
+[rc-20261128-115335-6e0918] Stage 13/23 ITERATIVE_REFINE — done (273.5s) → refinement_log.json, experiment_final/, experiment_v1/, experiment_v2/, experiment_v3/
+[rc-20261128-115335-6e0918] Reached --to-stage ITERATIVE_REFINE, stopping pipeline.
+
+Pipeline complete: 2/2 stages done, 0 failed

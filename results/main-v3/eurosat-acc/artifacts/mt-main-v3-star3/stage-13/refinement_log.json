@@ -1,0 +1,89 @@
+{
+  "generated": "2026-11-28T13:55:01+00:00",
+  "mode": "sandbox",
+  "metric_key": "val_acc",
+  "metric_direction": "maximize",
+  "max_iterations_requested": 3,
+  "max_iterations_executed": 3,
+  "baseline_metric": 0.7031,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 1 warning(s)",
+      "repaired": false,
+      "metric": 0.8687,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.8687
+        },
+        "elapsed_sec": 26.452348202001303,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.8687\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 1 warning(s)",
+      "repaired": false,
+      "metric": 0.8751,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.8751
+        },
+        "elapsed_sec": 28.097770370077342,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.8751\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 1 warning(s)",
+      "repaired": false,
+      "metric": 0.9018,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.9018
+        },
+        "elapsed_sec": 29.503005077131093,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.9018\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 0.9018,
+  "best_version": "experiment_v3/",
+  "final_version": "experiment_final/"
+}
