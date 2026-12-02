@@ -8,6 +8,8 @@ STATE=${ACPX_STATE_DIR:-/tmp/acpx-paced-$USER}
 mkdir -p "$STATE"
 # Codex(도구 사용 가능)가 GPU로 직접 학습을 돌려 "수정 3회" 예산을 우회하지 못하게 GPU를 가린다. 점수를 재는 sandbox 실행과는 무관.
 export CUDA_VISIBLE_DEVICES=
+# 11/30 민규: ACPX_MODEL이면 모든 acpx 호출에 --model을 붙인다(없으면 ~/.codex-agi/config.toml의 model).
+[ -n "${ACPX_MODEL:-}" ] && set -- --model "$ACPX_MODEL" "$@"
 is_prompt=0
 for a in "$@"; do [ "$a" = "-s" ] && is_prompt=1; done
 [ $is_prompt -eq 0 ] && exec "$REAL" "$@"

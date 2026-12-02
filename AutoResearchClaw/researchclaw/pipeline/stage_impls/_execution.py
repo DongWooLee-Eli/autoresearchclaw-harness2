@@ -380,7 +380,7 @@ def _execute_iterative_refine(
         return None
 
     requested_iterations = int(getattr(config.experiment, "max_iterations", 10) or 10)
-    max_iterations = max(1, min(requested_iterations, 10))
+    max_iterations = max(1, min(requested_iterations, 50))  # 11/29: 원래 상한 10, 수정 20회 실험을 위해 50으로
 
     # BUG-57: Wall-clock time cap for the entire refinement stage.
     # Default: 3× the per-iteration time budget (e.g., 2400s → 7200s = 2h).

@@ -1,0 +1,7 @@
+<notes>
+Updated `context/harness/AGENTS.md` to make parameter-group updates a candidate when quality is limited by the training budget. The agent now traces which parameter groups share update scaling or timing, compares a group-specific change with a model change, and checks the proposed update against the task’s budget and counting rules. This replaced the stock stability recipes.
+
+In C2’s first accuracy run, rewrite 9 kept the architecture and evaluation from rewrite 7, introduced separate convolution updates and scheduling, and raised accuracy from 0.8295 to 0.8477. In C2’s second accuracy run, rewrite 6 made a similar optimizer change and raised the best score from 0.7737 to 0.8261. In the second steps run, rewrites 8–9 held the model fixed and improved from 26 to 24 steps while changing the group schedule, momentum, and first validation check. That result supports testing the combined change and leaves the contribution of each part uncertain.
+
+The hypothesis is that checking how distinct parameter groups learn will surface larger gains sooner while preserving a working architecture. C2 and INV2 used the same checkpoint and had different strengths, so their scores do not establish the effect of this edit. Only `AGENTS.md` changed. The new rule awaits pipeline measurement.
+</notes>

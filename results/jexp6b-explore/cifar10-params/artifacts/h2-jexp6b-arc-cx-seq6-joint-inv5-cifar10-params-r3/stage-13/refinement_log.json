@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-01T22:10:59+00:00",
+  "mode": "sandbox",
+  "metric_key": "params",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 60362.0,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 6136.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5874,
+          "params": 6136.0
+        },
+        "elapsed_sec": 21.96638019569218,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.7681 val_acc 0.3655\nepoch 1 train_loss 1.4039 val_acc 0.4513\nepoch 2 train_loss 1.7730 val_acc 0.4713\nepoch 3 train_loss 1.2398 val_acc 0.5157\nepoch 4 train_loss 1.4781 val_acc 0.5298\nepoch 5 train_loss 1.4166 val_acc 0.5551\nepoch 6 train_loss 1.3658 val_acc 0.5787\nepoch 7 train_loss 1.4334 val_acc 0.5808\nepoch 8 train_loss 1.1734 val_acc 0.5849\nepoch 9 train_loss 0.8294 val_acc 0.5874\n{\"val_acc\": 0.5874, \"n_params\": 6136}\nval_acc: 0.5874\nparams: 6136\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2808.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5394,
+          "params": 2808.0
+        },
+        "elapsed_sec": 21.68307975726202,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.8855 val_acc 0.2778\nepoch 1 train_loss 1.6695 val_acc 0.3845\nepoch 2 train_loss 1.7183 val_acc 0.3935\nepoch 3 train_loss 1.3999 val_acc 0.4756\nepoch 4 train_loss 1.4535 val_acc 0.4937\nepoch 5 train_loss 1.6435 val_acc 0.4982\nepoch 6 train_loss 1.4184 val_acc 0.5267\nepoch 7 train_loss 1.3311 val_acc 0.5361\nepoch 8 train_loss 1.2752 val_acc 0.5406\nepoch 9 train_loss 1.0717 val_acc 0.5394\n{\"val_acc\": 0.5394, \"n_params\": 2808}\nval_acc: 0.5394\nparams: 2808\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1910.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5141,
+          "params": 1910.0
+        },
+        "elapsed_sec": 23.721821633167565,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.1466 val_acc 0.2826\nepoch 1 train_loss 1.7957 val_acc 0.3720\nepoch 2 train_loss 2.2214 val_acc 0.4300\nepoch 3 train_loss 1.0441 val_acc 0.4585\nepoch 4 train_loss 1.8132 val_acc 0.4728\nepoch 5 train_loss 1.3924 val_acc 0.4826\nepoch 6 train_loss 1.5922 val_acc 0.4988\nepoch 7 train_loss 2.2793 val_acc 0.5067\nepoch 8 train_loss 1.7396 val_acc 0.5133\nepoch 9 train_loss 1.3293 val_acc 0.5141\n{\"val_acc\": 0.5141, \"n_params\": 1910}\nval_acc: 0.5141\nparams: 1910\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1598.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5211,
+          "params": 1598.0
+        },
+        "elapsed_sec": 23.868977163918316,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.8315 val_acc 0.2829\nepoch 1 train_loss 1.7875 val_acc 0.3994\nepoch 2 train_loss 1.9868 val_acc 0.4413\nepoch 3 train_loss 2.4985 val_acc 0.4564\nepoch 4 train_loss 1.0656 val_acc 0.4671\nepoch 5 train_loss 0.9676 val_acc 0.4729\nepoch 6 train_loss 1.4301 val_acc 0.5089\nepoch 7 train_loss 1.5685 val_acc 0.5142\nepoch 8 train_loss 2.2679 val_acc 0.5192\nepoch 9 train_loss 1.2467 val_acc 0.5211\n{\"val_acc\": 0.5211, \"n_params\": 1598}\nval_acc: 0.5211\nparams: 1598\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1408.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5032,
+          "params": 1408.0
+        },
+        "elapsed_sec": 24.66473396262154,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.4354 val_acc 0.2142\nepoch 1 train_loss 2.9743 val_acc 0.3192\nepoch 2 train_loss 1.5147 val_acc 0.4158\nepoch 3 train_loss 1.6556 val_acc 0.4167\nepoch 4 train_loss 1.7759 val_acc 0.4586\nepoch 5 train_loss 2.0465 val_acc 0.4718\nepoch 6 train_loss 1.9309 val_acc 0.4879\nepoch 7 train_loss 1.5743 val_acc 0.5005\nepoch 8 train_loss 1.5200 val_acc 0.5032\nepoch 9 train_loss 1.0178 val_acc 0.5032\n{\"val_acc\": 0.5032, \"n_params\": 1408}\nval_acc: 0.5032\nparams: 1408\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4912,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 29.18275754712522,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.8833 val_acc 0.2394\nepoch 1 train_loss 1.6933 val_acc 0.3598\nepoch 2 train_loss 1.6477 val_acc 0.4067\nepoch 3 train_loss 2.0505 val_acc 0.4271\nepoch 4 train_loss 1.3686 val_acc 0.4404\nepoch 5 train_loss 1.4091 val_acc 0.4586\nepoch 6 train_loss 1.6225 val_acc 0.4720\nepoch 7 train_loss 1.3707 val_acc 0.4894\nepoch 8 train_loss 1.5529 val_acc 0.4926\nepoch 9 train_loss 1.4354 val_acc 0.4912\n{\"val_acc\": 0.4912, \"n_params\": 1252}\nval_acc: 0.4912\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4592,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 25.33760559000075,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.8508 val_acc 0.2398\nepoch 1 train_loss 1.6374 val_acc 0.2850\nepoch 2 train_loss 1.4513 val_acc 0.3764\nepoch 3 train_loss 2.2098 val_acc 0.3595\nepoch 4 train_loss 1.6065 val_acc 0.4154\nepoch 5 train_loss 1.4368 val_acc 0.4359\nepoch 6 train_loss 1.6222 val_acc 0.4450\nepoch 7 train_loss 1.4887 val_acc 0.4492\nepoch 8 train_loss 1.2832 val_acc 0.4564\nepoch 9 train_loss 1.2913 val_acc 0.4592\n{\"val_acc\": 0.4592, \"n_params\": 1312}\nval_acc: 0.4592\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4816,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 26.49543941905722,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.8919 val_acc 0.2938\nepoch 1 train_loss 2.0976 val_acc 0.3480\nepoch 2 train_loss 1.7556 val_acc 0.3848\nepoch 3 train_loss 1.5663 val_acc 0.3962\nepoch 4 train_loss 1.3471 val_acc 0.4153\nepoch 5 train_loss 1.4418 val_acc 0.4204\nepoch 6 train_loss 1.4317 val_acc 0.4475\nepoch 7 train_loss 1.5670 val_acc 0.4710\nepoch 8 train_loss 1.6083 val_acc 0.4709\nepoch 9 train_loss 1.6025 val_acc 0.4816\n{\"val_acc\": 0.4816, \"n_params\": 1312}\nval_acc: 0.4816\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1264.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5019,
+          "params": 1264.0
+        },
+        "elapsed_sec": 25.72883976623416,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.2475 val_acc 0.3021\nepoch 1 train_loss 1.7567 val_acc 0.3578\nepoch 2 train_loss 1.7825 val_acc 0.3964\nepoch 3 train_loss 1.5434 val_acc 0.4393\nepoch 4 train_loss 1.7497 val_acc 0.4507\nepoch 5 train_loss 1.7240 val_acc 0.4689\nepoch 6 train_loss 2.0782 val_acc 0.4874\nepoch 7 train_loss 2.5557 val_acc 0.4918\nepoch 8 train_loss 1.4058 val_acc 0.4967\nepoch 9 train_loss 1.1337 val_acc 0.5019\n{\"val_acc\": 0.5019, \"n_params\": 1264}\nval_acc: 0.5019\nparams: 1264\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4751,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 24.784609488677233,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 1.7789 val_acc 0.2518\nepoch 1 train_loss 1.7582 val_acc 0.3670\nepoch 2 train_loss 2.0395 val_acc 0.3989\nepoch 3 train_loss 1.5247 val_acc 0.4154\nepoch 4 train_loss 1.0166 val_acc 0.4380\nepoch 5 train_loss 2.3625 val_acc 0.4511\nepoch 6 train_loss 1.0790 val_acc 0.4599\nepoch 7 train_loss 1.5860 val_acc 0.4655\nepoch 8 train_loss 1.6701 val_acc 0.4677\nepoch 9 train_loss 1.5032 val_acc 0.4751\n{\"val_acc\": 0.4751, \"n_params\": 1184}\nval_acc: 0.4751\nparams: 1000000000\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 1264.0,
+  "best_version": "experiment_v9/",
+  "final_version": "experiment_final/"
+}

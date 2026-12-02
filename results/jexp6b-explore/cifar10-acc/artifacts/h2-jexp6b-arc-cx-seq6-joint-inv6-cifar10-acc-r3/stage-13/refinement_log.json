@@ -1,0 +1,268 @@
+{
+  "generated": "2026-12-01T23:29:05+00:00",
+  "mode": "sandbox",
+  "metric_key": "val_acc",
+  "metric_direction": "maximize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 0.5353,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.7629,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.7629
+        },
+        "elapsed_sec": 11.35619654506445,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.7629\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.7716,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "flip_only_accuracy": 0.7693,
+          "val_acc": 0.7716
+        },
+        "elapsed_sec": 18.423981125932187,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "flip_only_accuracy: 0.7693\nval_acc: 0.7716\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.795,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9382,
+          "flip_only_accuracy": 0.7935,
+          "val_acc": 0.795
+        },
+        "elapsed_sec": 16.544665541034192,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9382\nflip_only_accuracy: 0.7935\nval_acc: 0.7950\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.7801,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.8944,
+          "flip_only_accuracy": 0.7777,
+          "val_acc": 0.7801
+        },
+        "elapsed_sec": 26.238682887051255,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.8944\nflip_only_accuracy: 0.7777\nval_acc: 0.7801\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.7867,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9136,
+          "flip_only_accuracy": 0.7829,
+          "val_acc": 0.7867
+        },
+        "elapsed_sec": 28.378095251042396,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9136\nflip_only_accuracy: 0.7829\nval_acc: 0.7867\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.8026,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9398,
+          "flip_only_accuracy": 0.7998,
+          "val_acc": 0.8026
+        },
+        "elapsed_sec": 43.364881040062755,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9398\nflip_only_accuracy: 0.7998\nval_acc: 0.8026\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.7925,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9036,
+          "flip_only_accuracy": 0.7898,
+          "val_acc": 0.7925
+        },
+        "elapsed_sec": 44.55928515829146,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9036\nflip_only_accuracy: 0.7898\nval_acc: 0.7925\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.8049,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9456,
+          "flip_only_accuracy": 0.8016,
+          "val_acc": 0.8049
+        },
+        "elapsed_sec": 48.35062642302364,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9456\nflip_only_accuracy: 0.8016\nval_acc: 0.8049\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.8022,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9456,
+          "flip_only_accuracy": 0.8016,
+          "final_checkpoint_accuracy": 0.8049,
+          "val_acc": 0.8022
+        },
+        "elapsed_sec": 47.9870485230349,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9456\nflip_only_accuracy: 0.8016\nfinal_checkpoint_accuracy: 0.8049\nval_acc: 0.8022\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 0.8135,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "train_accuracy": 0.9506,
+          "flip_only_accuracy": 0.8105,
+          "val_acc": 0.8135
+        },
+        "elapsed_sec": 38.963271928951144,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "train_accuracy: 0.9506\nflip_only_accuracy: 0.8105\nval_acc: 0.8135\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 0.8135,
+  "best_version": "experiment_v10/",
+  "final_version": "experiment_final/"
+}

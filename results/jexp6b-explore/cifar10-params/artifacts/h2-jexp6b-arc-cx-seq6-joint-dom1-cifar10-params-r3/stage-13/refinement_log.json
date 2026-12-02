@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-01T17:11:28+00:00",
+  "mode": "sandbox",
+  "metric_key": "params",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 60362.0,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 7162.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.593,
+          "params": 7162.0
+        },
+        "elapsed_sec": 15.365995625965297,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.593, \"n_params\": 7162}\nval_acc: 0.5930\nparams: 7162\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 3894.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5412,
+          "params": 3894.0
+        },
+        "elapsed_sec": 15.32377051282674,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5412, \"n_params\": 3894}\nval_acc: 0.5412\nparams: 3894\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2998.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5206,
+          "params": 2998.0
+        },
+        "elapsed_sec": 17.62845300557092,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5206, \"n_params\": 2998}\nval_acc: 0.5206\nparams: 2998\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2614.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5533,
+          "params": 2614.0
+        },
+        "elapsed_sec": 15.818428294267505,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5533, \"n_params\": 2614}\nval_acc: 0.5533\nparams: 2614\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2230.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5178,
+          "params": 2230.0
+        },
+        "elapsed_sec": 19.22041398100555,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5178, \"n_params\": 2230}\nval_acc: 0.5178\nparams: 2230\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4894,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 18.680852318182588,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.4894, \"n_params\": 1978}\nval_acc: 0.4894\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2062.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5215,
+          "params": 2062.0
+        },
+        "elapsed_sec": 21.570522586349398,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5215, \"n_params\": 2062}\nval_acc: 0.5215\nparams: 2062\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1973.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5206,
+          "params": 1973.0
+        },
+        "elapsed_sec": 20.451376817189157,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5206, \"n_params\": 1973}\nval_acc: 0.5206\nparams: 1973\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1917.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.512,
+          "params": 1917.0
+        },
+        "elapsed_sec": 20.2342425622046,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.512, \"n_params\": 1917}\nval_acc: 0.5120\nparams: 1917\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1889.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5134,
+          "params": 1889.0
+        },
+        "elapsed_sec": 18.400383283384144,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 complete\nepoch 1 complete\nepoch 2 complete\nepoch 3 complete\nepoch 4 complete\nepoch 5 complete\nepoch 6 complete\nepoch 7 complete\nepoch 8 complete\nepoch 9 complete\n{\"val_acc\": 0.5134, \"n_params\": 1889}\nval_acc: 0.5134\nparams: 1889\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 1889.0,
+  "best_version": "experiment_v10/",
+  "final_version": "experiment_final/"
+}

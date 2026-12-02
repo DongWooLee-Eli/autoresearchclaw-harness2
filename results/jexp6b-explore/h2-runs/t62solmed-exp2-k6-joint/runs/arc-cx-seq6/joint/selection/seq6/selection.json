@@ -1,0 +1,28 @@
+{
+  "task_id": "joint",
+  "mode": "seq",
+  "k": 6,
+  "chosen_id": "c5",
+  "chosen_label": "c5",
+  "chosen_run_id": "arc-cx-seq6/joint/c5",
+  "chosen_is_base": false,
+  "why": "best mean score over 3 repeats: {'c1': -0.007297162473840213, 'c2': 0.8908933305724908, 'c3': 0.998617060647807, 'c4': 0.7853751252395259, 'c5': 1.2132914129591696, 'c6': 0.9888153554407405}",
+  "id_map": {
+    "c1": "c1",
+    "c2": "c2",
+    "c3": "c3",
+    "c4": "c4",
+    "c5": "c5",
+    "c6": "c6"
+  },
+  "dropped": [],
+  "n_candidates": 6,
+  "ok": true,
+  "fallback": false,
+  "error": "",
+  "usd": 0.0,
+  "experience": {},
+  "trivial": false,
+  "evidence": "mean of 3 repeats",
+  "chosen_run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-seq6-joint-c5"
+}

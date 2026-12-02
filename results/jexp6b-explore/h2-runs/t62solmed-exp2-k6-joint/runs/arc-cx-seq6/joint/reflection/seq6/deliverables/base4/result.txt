@@ -1,0 +1,3 @@
+joint score: 0.9362759914312453
+per task results: {'cifar10-acc': [0.819], 'cifar10-params': [984.0], 'cifar10-steps': [41.0]}
+per task standardized gain: {'cifar10-acc': 0.9851296830935067, 'cifar10-params': 1.2993209346674317, 'cifar10-steps': 0.5243773565327974}

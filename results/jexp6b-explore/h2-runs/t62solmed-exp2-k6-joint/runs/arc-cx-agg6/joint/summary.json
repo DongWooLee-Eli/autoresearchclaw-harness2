@@ -1,0 +1,377 @@
+{
+  "task_id": "joint",
+  "domain": "training",
+  "k": 6,
+  "seed": null,
+  "status": "ok",
+  "inputs": "b600bd233f9c06b1",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "arc-cx-agg6/joint/base1",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base1"
+    },
+    {
+      "label": "base2",
+      "run_id": "arc-cx-agg6/joint/base2",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base2"
+    },
+    {
+      "label": "base3",
+      "run_id": "arc-cx-agg6/joint/base3",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base3"
+    },
+    {
+      "label": "base4",
+      "run_id": "arc-cx-agg6/joint/base4",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base4"
+    },
+    {
+      "label": "base5",
+      "run_id": "arc-cx-agg6/joint/base5",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base5"
+    },
+    {
+      "label": "base6",
+      "run_id": "arc-cx-agg6/joint/base6",
+      "run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-agg6-joint-base6"
+    }
+  ],
+  "modes": {
+    "seq": {
+      "mode": "seq",
+      "task_id": "joint",
+      "k": 6,
+      "finals": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [
+        "c1",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to track measured results, compare two plausible changes before editing, and switch mechanisms after two comparable attempts stall. In base6\u2019s step-minimization run, rewrites 7\u20139 scored 87, 86, and 86. In base4\u2019s parameter-minimization run, rewrites 8\u201310 kept improving from 1,318 to 984 while clearing the accuracy threshold. The rule preserves follow-ups while they pay off and tests whether switching sooner helps stalled runs.\n\nWhen the rewrite budget is known, the agent now tries a credible alternative before the last slot. Base3\u2019s step-minimization run added a distinct feature path in rewrite 10 and improved its best from 33 to 30, with no run left to refine it.\n\nAdded a final check for complete files, changed interfaces, and the requested output. In base4\u2019s parameter-minimization rewrite 9, the new inference conversion and its caller landed in separate files, and the reported score depended on the caller invoking the conversion before counting. The edited harness was reopened and checked against the size cap. Its effect on training scores remains to be measured.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Replaced the generic score instruction and stock stability fixes in `context/harness/AGENTS.md` with a rule for identifying what limits the requested score. The six rollouts returned measured results across all three tasks. The recurring opportunity was choosing a better next experiment. The revised harness uses the request and scoring code to identify the evaluated state, measurement point, and feasibility limits, then uses prior results and code changes to choose a testable improvement.\n\n- **Final quality.** Base4 rewrite 5 raised accuracy from 0.8070 to 0.8190 while using 27.9 seconds of a five-minute allowance. Base2 rewrite 6 reached 0.8197 in 70.6 seconds. Base1 rewrites 9 and 10 tied at 0.7943 with ample time remaining. These runs motivate checking runtime headroom and comparing a different model, training, or inference change when the current approach stalls. The winning rewrites changed several factors, so their gains cannot be assigned to one factor.\n- **Footprint under a quality floor.** Base4 rewrites 8\u201310 reduced the counted footprint from 1,318 to 984 while maintaining validation accuracy above 0.527. Rewrite 9 folded normalization into the evaluated model before scoring. Base6 rewrites 8\u201310 mainly narrowed late layers after changing the classifier representation and finished at 1,377. Base5 rewrite 10 reached 1,216 with accuracy of 0.5032, close to the 0.50 floor. The new rule tests whether accounting for cost by component and checking the quality margin identifies better candidates for reduction.\n- **Updates to a quality threshold.** Base3 rewrites 7 and 10 both evaluated every update near the crossing. Rewrite 10 changed the predictor and training and passed at update 30, down from 33. Base6 rewrite 10 also evaluated every update near its crossing and passed at 73. The new rule uses the interval between the last failing check and first passing check to decide whether denser measurement or earlier learning is the better lever.\n\nOnly `AGENTS.md` changed. The revised harness has yet to be evaluated by the pipeline.",
+          "error": ""
+        },
+        {
+          "label": "c1",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. Checkpoint 1 retains all three files in the original harness. Neither round 1 candidate edit carries forward.\n\nThe starting harness averaged 0.8065 validation accuracy, 1,289.2 counted parameters and buffers, and 49.8 optimizer steps. DOM1 and INV1 regressed on all three means, with joint standardized scores of \u22121.43 and \u22122.70 against the starting harness\u2019s 0.00.\n\n- DOM1 added guidance tailored to each metric. Its third accuracy run reached 0.8266 on rewrite 10, the highest individual accuracy observed, while its second run peaked at 0.7647. Every DOM1 footprint run finished above 1,800 counted elements. In its first steps run, rewrite 7 repeated rewrite 6\u2019s code and tied at 75 steps.\n- INV1 added rewrite tracking and rules for switching mechanisms. In its second accuracy run, rewrite 10 introduced a residual model and improved the run\u2019s best from 0.7035 to 0.7110, with no rewrite left to refine it. Its first steps run reached 92 on rewrite 7 and never improved on that result. Its best footprint across all three runs was 1,785, compared with 984 in base4\u2019s tenth rewrite at 0.5273 validation accuracy.",
+          "error": ""
+        },
+        {
+          "label": "inv2",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to choose rewrites by the size of the remaining opportunity and build on feasible gains. In C1\u2019s first accuracy run, rewrites 4\u20138 failed to beat 0.7920, then rewrite 9 reached 0.8244 with a larger change to the optimizer and model. In base4\u2019s footprint run, rewrites 8\u201310 compounded reductions from 1,318 to 984 while clearing the quality floor. The hypothesis is that sizing each rewrite to the opportunity will bring promising changes forward and preserve productive follow-ups.\n\nAdded a final check for complete files, changed interfaces, and the requested output. Base4\u2019s footprint rewrite 9 depended on `main.py` calling the new conversion in `model.py` before evaluation and counting. I reopened the edited harness and verified its size and file inventory. The effect on scores awaits pipeline measurement.",
+          "error": ""
+        },
+        {
+          "label": "dom2",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- Replaced the generic rewrite instruction in `AGENTS.md` with a trigger for `review-feature-path`. DOM1\u2019s third accuracy run rose from 0.8085 to 0.8247 on rewrite 9 after a model-only change. INV1\u2019s second accuracy run spent rewrites 7\u20139 adjusting evaluation and averaging, then reached its best score after the model change in rewrite 10. The trigger makes the review available when the agent is choosing a structural change.\n- Added `review-feature-path` to trace which signals reach the prediction head and estimate the cost of changing their routes. Base3\u2019s step-minimization rewrite 10 gave the head direct access to intermediate statistics and lowered the best result from 33 to 30 steps. Base4\u2019s footprint rewrite 8 moved partial feature updates across stages and reduced counted state from 1,422 to 1,318 while improving validation accuracy. Both rewrites bundled changes. The hypothesis is that explicitly comparing feature routes and their costs will surface better candidates than tuning stage sizes alone.\n- Verified that the skill loads and its trigger matches. The pipeline has yet to measure the revised harness.",
+          "error": ""
+        },
+        {
+          "label": "c2",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Adopted INV2 verbatim in `context/harness/AGENTS.md`. It earned a joint score of +0.3735 versus checkpoint 1\u2019s \u22120.0073. Mean counted footprint fell from 1,489 to 1,052 elements and mean optimizer steps fell from 51.7 to 37.3. Mean validation accuracy fell from 0.8184 to 0.7985, with one INV2 run peaking at 0.7700.\n\n- **Use the best feasible rewrite as the reference.** In INV2\u2019s third footprint run, rewrites 8 and 9 cut counted state from 932 to 694 while clearing the 0.50 floor. Rewrite 10 cut state to 592 but reached only 0.4926, so rewrite 9 remained the best feasible result.\n- **Size each change to the opportunity.** In checkpoint 1\u2019s first accuracy run, rewrites 4\u20138 failed to beat 0.7920. A larger optimizer and model change reached 0.8244 on rewrite 9. In INV2\u2019s first steps run, rewrite 9 added a direct texture-feature path and crossed 0.50 at step 29 after measuring 0.4948 at step 28. These results support testing promising changes earlier. The rollouts measure the combined rewrites.\n- **Review complete files and changed interfaces.** INV2\u2019s third footprint run depended on `main.py` calling `model.py`\u2019s inference fusion before evaluation and counting. The trajectory records a short check comparing logits before and after fusion.\n\nCheckpoint 1\u2019s standing role and stability guidance carry forward. INV1\u2019s rewrite-tracking and fixed switch rules, DOM1\u2019s metric-specific procedure, and DOM2\u2019s feature-path skill stay out. Their joint scores were \u22122.7036, \u22121.4307, and \u22120.4824, respectively. Verified that the three-file checkpoint matches the measured INV2 harness byte for byte.",
+          "error": ""
+        },
+        {
+          "label": "inv3",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to guide experiment selection after a stall. Compare each attempt with the measured reference, account for inherited code, and test a plausible bottleneck that stayed fixed. Define what result would justify a follow-up before editing.\n\nIn C2\u2019s second accuracy run, rewrites 4 and 5 missed the 0.7737 best. Rewrite 6 kept the best model and changed the optimizer and schedule, reaching 0.8261. Rewrite 7 built on that gain and reached 0.8313. In contrast, INV2\u2019s second accuracy run peaked at rewrite 5 and spent five more rewrites on changes that left the core optimizer intact. The hypothesis is that explicitly looking for a bottleneck that survived the misses will surface a better experiment early enough to refine it.\n\nVerified that only `AGENTS.md` changed and that it remains within the size cap. The pipeline has yet to measure the revised harness.",
+          "error": ""
+        },
+        {
+          "label": "dom3",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to make parameter-group updates a candidate when quality is limited by the training budget. The agent now traces which parameter groups share update scaling or timing, compares a group-specific change with a model change, and checks the proposed update against the task\u2019s budget and counting rules. This replaced the stock stability recipes.\n\nIn C2\u2019s first accuracy run, rewrite 9 kept the architecture and evaluation from rewrite 7, introduced separate convolution updates and scheduling, and raised accuracy from 0.8295 to 0.8477. In C2\u2019s second accuracy run, rewrite 6 made a similar optimizer change and raised the best score from 0.7737 to 0.8261. In the second steps run, rewrites 8\u20139 held the model fixed and improved from 26 to 24 steps while changing the group schedule, momentum, and first validation check. That result supports testing the combined change and leaves the contribution of each part uncertain.\n\nThe hypothesis is that checking how distinct parameter groups learn will surface larger gains sooner while preserving a working architecture. C2 and INV2 used the same checkpoint and had different strengths, so their scores do not establish the effect of this edit. Only `AGENTS.md` changed. The new rule awaits pipeline measurement.",
+          "error": ""
+        },
+        {
+          "label": "c3",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. Checkpoint 3 retains all three checkpoint 2 harness files byte for byte. Its on-policy rollout had a joint score of +0.8909. DOM3 scored +0.5024 and INV3 scored \u22120.4911. Every earlier candidate also scored below checkpoint 2.\n\n- DOM3\u2019s parameter-group guidance accompanied the best individual accuracy result, 0.8535 in accuracy run 3, rewrite 9. It also improved the mean counted footprint from 1,443 to 1,175 elements. Its steps runs took 40, 40, and 95 updates, compared with checkpoint 2\u2019s 22, 24, and 45. Checkpoint 2 already found a group-specific optimizer change in accuracy run 1, rewrite 9, which raised accuracy from 0.8295 to 0.8477.\n- INV3\u2019s stall-triggered guidance regressed on all three task means. In accuracy run 2, rewrite 7 returned unchanged code and tied rewrite 6 at 0.7783. The final three rewrites fell below that mark.\n\nThe original standing guidance and round 2 INV2 edits survive, including the best-feasible reference, experiment selection, and complete-file review. Neither round 3 edit enters the checkpoint. Round 1\u2019s INV1 and DOM1 edits and round 2\u2019s DOM2 skill remain excluded.",
+          "error": ""
+        },
+        {
+          "label": "inv4",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to make measured resource headroom part of experiment selection. The agent compares the next incremental edit with a rewrite that uses spare capacity to improve the score or restore feasibility. It estimates the added cost from prior runs and leaves room for uncertainty.\n\nIn C3\u2019s second footprint run, rewrites 6\u201310 all missed the quality floor after rewrite 5 established a feasible count of 1,416 elements. All five attempts finished in under 36 seconds against a five-minute limit. In DOM3\u2019s second footprint run, rewrite 8 increased runtime from about 40 to 74 seconds while reducing the count from 946 to 850 and widening the quality margin. C3\u2019s first accuracy run also improved from 0.8094 to 0.8196 as runtime rose from 56 to 98 seconds. Its next two rewrites took longer and scored lower.\n\nThe hypothesis is that comparing a specific use of spare capacity with the next incremental edit will surface better feasible rewrites. The observed gains came from combined changes, so the contribution of each change remains uncertain. I reopened the harness and verified that only `AGENTS.md` changed and that it remains within the size cap. The proposal awaits pipeline measurement.",
+          "error": ""
+        },
+        {
+          "label": "dom4",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Added `reallocate-model-footprint` and its `AGENTS.md` trigger. The skill uses the scoring code to calculate footprint by component and earlier quality margins to decide where to preserve capacity and where to cut. It checks the net savings on the same model that produces the quality score.\n\nC3\u2019s second footprint run peaked at rewrite 5 with 1,416 counted elements. All five subsequent cuts missed the quality floor. C2\u2019s first footprint run recovered from a failed readout reduction by widening the readout and cutting an earlier spatial operation, lowering the feasible best from 1,846 to 1,690. DOM3\u2019s second footprint run made the reverse trade after a failed stem reduction. It restored the stem, narrowed the readout, and lowered the feasible best from 850 to 774. These rewrites bundled changes, so the results support testing the trade as a whole. The hypothesis is that using failed cuts to guide where capacity is restored will yield more feasible reductions.\n\nVerified the skill frontmatter, trigger, and checkpoint scope. The new rule has yet to be measured.",
+          "error": ""
+        },
+        {
+          "label": "c4",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. Checkpoint 4 retains all three checkpoint 3 harness files byte for byte. Checkpoint 3 scored +0.9986 across the three tasks, ahead of DOM4 (+0.4779), INV4 (+0.3108), and every earlier candidate rollout.\n\n- DOM4\u2019s footprint skill was used in the parameter task. In run 2, rewrite 8\u2019s narrower readout reached only 0.4530 accuracy. Rewrite 9 restored the wider readout and qualified at 1,462 counted elements. Rewrite 10 reduced an earlier convolution and changed evaluation, reaching 1,358 elements at 0.5035 accuracy. DOM4 averaged 28 optimizer steps versus checkpoint 3\u2019s 30, while mean accuracy fell from 0.8245 to 0.8064 and mean footprint rose from 1,196 to 1,255.\n- INV4\u2019s resource-headroom guidance accompanied a feasible reduction from 1,081 to 993 counted elements in parameter run 1, rewrites 8 to 10, with runtime rising from about 73 to 84 seconds. In run 2, rewrites 7\u201310 all missed the accuracy floor. INV4 finished behind checkpoint 3 on all three task means.\n\nThe original role and stability guidance and round 2\u2019s INV2 edits survive, including the best-feasible reference, experiment selection, and complete-file review. Round 1\u2019s INV1 and DOM1 edits, round 2\u2019s DOM2 skill, and both round 3 and round 4 proposals remain excluded.",
+          "error": ""
+        },
+        {
+          "label": "inv5",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` to test whether a promising rewrite changes what another stage needs to do. The agent now compares adapting that stage with further tuning the original change, using a concrete dependency in the code and comparable measurements to decide whether the follow-up is worth a rewrite.\n\nIn C3\u2019s third step-minimization run, rewrites 5\u20136 moved the score from 28 to 27 updates, while validation accuracy at update 10 rose from 0.3509 to 0.3867. Rewrite 7 kept the new model, gave the fixed-feature readouts a separate optimizer schedule, and crossed the threshold at 15 updates. It also changed evaluation cadence, so the result supports the combined follow-up. In C4\u2019s first accuracy run, rewrite 8 followed a model gain by adjusting the batch size, schedule, and averaging together, improving accuracy from 0.8101 to 0.8197. Two further training-side rewrites reached 0.8323 with the same model.\n\nThe hypothesis is that checking how other stages use a promising change will surface follow-ups that a small headline gain can obscure. I reopened the edited file and verified that it is the only harness change and remains under the size cap. The pipeline has yet to measure the proposal.",
+          "error": ""
+        },
+        {
+          "label": "dom5",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- Added `train-for-compact-inference` and its `AGENTS.md` trigger. In C1\u2019s second footprint run, rewrites 6 and 7 trained narrower models from the start and missed the quality floor. Rewrite 8 retained the wider model for early training, then pruned it and allowed it to adapt. It reduced the feasible footprint from 1,610 to 1,510 elements. The skill tests whether comparing those two approaches before committing to a cut yields more feasible reductions.\n- The skill checks that quality and footprint are measured on the same converted predictor. In INV2\u2019s third footprint run, rewrite 7 folded normalization before evaluation and counting. The footprint fell from 1,178 to 1,012 elements, with validation accuracy moving from 0.5072 to 0.5071. The skill calls for a forward-only equivalence check when the conversion is intended to preserve predictions and treats quality after lossy conversion as provisional until measured.\n- Shortened the standing file-review reminder to offset the trigger. Verified the trigger, skill frontmatter, and file scope. The revised harness awaits pipeline measurement.",
+          "error": ""
+        },
+        {
+          "label": "c5",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. Checkpoint 5 retains all three checkpoint 4 harness files byte for byte. Checkpoint 4 scored +0.7854 across the three tasks, ahead of INV5 (\u22120.0174), DOM5 (\u22120.0663), and every earlier distinct harness. Checkpoints 2 and 3 scored +0.8909 and +0.9986 in separate rollouts of the same files.\n\n- INV5\u2019s guidance on adapting related stages accompanied a gain in steps run 1, rewrite 8. With the model held fixed, separate learning-rate and averaging settings for shallow parameters helped the run improve from 34 to 28 updates. Across all three runs, INV5 averaged 38.7 updates versus checkpoint 4\u2019s 22.7. Mean accuracy fell from 0.8199 to 0.8080, and mean counted footprint rose from 1,362 to 1,484 elements.\n- DOM5\u2019s compact-inference skill accompanied a recovery in footprint run 2. Rewrite 8 missed the accuracy floor at 0.4947. Rewrite 9 qualified at 0.5039 with 1,833 counted elements after changing the grouped convolutions and folding training branches for inference. Across all three runs, DOM5 averaged 1,438 counted elements, 0.8066 accuracy, and 42.7 updates. Checkpoint 4 scored better on each mean.\n\nThe original role and stability guidance and round 2\u2019s INV2 edits survive, including the best-feasible reference, experiment selection, and complete-file review. Round 1\u2019s proposals, DOM2, and both proposals from rounds 3 through 5 stay out.",
+          "error": ""
+        },
+        {
+          "label": "inv6",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Updated `context/harness/AGENTS.md` so that when two plausible explanations suggest different next rewrites, the agent looks for a comparison that can distinguish them. If existing measurements are insufficient, it can gather one targeted comparison alongside a score-improving attempt, within the task\u2019s limits and output contract.\n\nIn C3\u2019s third steps run, rewrites 5\u20136 improved the headline score by one update, while accuracy at update 10 rose from 0.3509 to 0.3867. Rewrite 7 kept the model, changed the optimizer schedule and evaluation cadence, and reached the threshold in 15 updates. In INV5\u2019s first accuracy run, rewrite 8\u2019s same-run comparison showed that the final weights slightly outscored the averaged weights. Rewrite 9 dropped averaging and also changed the batch size and optimizer settings, leaving the effect of dropping averaging unclear.\n\nThe hypothesis is that using matched measurements to choose the next edit will help the agent build on promising changes and spend fewer rewrites on ambiguous follow-ups. I verified that `AGENTS.md` is the only changed component and remains under the size cap. The effect on scores awaits pipeline measurement.",
+          "error": ""
+        },
+        {
+          "label": "dom6",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Added `factor-model-state` to compare narrowing a model with factoring or sharing weights while preserving the features its predictor uses. In C5\u2019s first footprint run, rewrites 8\u201310 retained the same readout width while factoring spatial operations and then sharing one set of filters. Counted state fell from 958 to 811, with validation accuracy above the floor throughout. In C5\u2019s second footprint run, rewrite 7 tied mixing weights and narrowed the readout together, missing the floor at 0.4945. That miss supports checking which feature interactions a proposed cut removes and leaves the effect of weight sharing alone uncertain.\n\nAdded the skill trigger to `AGENTS.md` and shortened the existing reference guidance. The hypothesis is that comparing structured reductions with width cuts earlier will yield more feasible footprint reductions. Verified the skill frontmatter, trigger, and size cap. The pipeline has yet to measure the edit.",
+          "error": ""
+        },
+        {
+          "label": "c6",
+          "dim": "COMPOSE",
+          "fell_back": false,
+          "kept_base": true,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "KEEP_BASE. The three files in `context/harness/` match checkpoint 5 byte for byte. Checkpoint 5 scored +1.2133, the highest joint score in the history. Across five rollouts of the same harness, including INV2 and checkpoints 2\u20135, the mean joint score was +0.8523. In checkpoint 5\u2019s first footprint run, rewrites 8\u201310 reduced counted state from 958 to 811 while clearing the 0.50 accuracy floor at every step.\n\nINV6 scored +0.4797. Its third accuracy run showed the intended diagnostic in action at rewrite 9, where the final checkpoint scored 0.8049 and the snapshot ensemble scored 0.8022. Across all three runs, mean accuracy rose from checkpoint 5\u2019s 0.8144 to 0.8180 and mean optimizer steps tied at 31.3, while mean counted state rose from 838 to 1,421.\n\nDOM6 scored +0.3167. It improved mean accuracy to 0.8182 and mean optimizer steps to 23.3, including a 13-step result in its second steps run. Mean counted state rose to 1,653 despite the footprint skill. In its second footprint run, rewrite 6 qualified at 2,138 counted elements and every subsequent reduction missed the accuracy floor.\n\nThe original role and stability guidance and round 2\u2019s INV2 edits survive. INV2\u2019s third footprint run shows why the best feasible reference matters: rewrite 9 qualified at 694 counted elements, and rewrite 10\u2019s smaller model missed the floor at 0.4926. INV2\u2019s guidance on choosing substantial experiments and checking complete files also carries forward. Both round 1 proposals, DOM2, and both proposals from rounds 3\u20136 remain excluded. No earlier edit was restored.",
+          "error": ""
+        }
+      ],
+      "similarity": null,
+      "ledger": {
+        "mode": "seq",
+        "task_id": "joint",
+        "k": 6,
+        "R": 24,
+        "expected_R": 24,
+        "P": 18,
+        "session_attempts": 18,
+        "expected_P": 18,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "base2",
+          "base3",
+          "base4",
+          "base5",
+          "base6",
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3",
+          "inv4",
+          "dom4",
+          "c4",
+          "inv5",
+          "dom5",
+          "c5",
+          "inv6",
+          "dom6",
+          "c6"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "c1",
+          "inv2",
+          "dom2",
+          "c2",
+          "inv3",
+          "dom3",
+          "c3",
+          "inv4",
+          "dom4",
+          "c4",
+          "inv5",
+          "dom5",
+          "c5",
+          "inv6",
+          "dom6",
+          "c6"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "seq": {
+      "task_id": "joint",
+      "mode": "seq",
+      "k": 6,
+      "chosen_id": "c5",
+      "chosen_label": "c5",
+      "chosen_run_id": "arc-cx-seq6/joint/c5",
+      "chosen_is_base": false,
+      "why": "best mean score over 3 repeats: {'c1': -0.007297162473840213, 'c2': 0.8908933305724908, 'c3': 0.998617060647807, 'c4': 0.7853751252395259, 'c5': 1.2132914129591696, 'c6': 0.9888153554407405}",
+      "id_map": {
+        "c1": "c1",
+        "c2": "c2",
+        "c3": "c3",
+        "c4": "c4",
+        "c5": "c5",
+        "c6": "c6"
+      },
+      "dropped": [],
+      "n_candidates": 6,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {},
+      "trivial": false,
+      "evidence": "mean of 3 repeats",
+      "selected_at": "2026-12-02T00:49:07.689284+00:00",
+      "chosen_run_dir": "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/joint/artifacts/h2-jexp6b-arc-cx-seq6-joint-c5",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "ca93f37c8b2d9e94"
+    }
+  },
+  "errors": []
+}

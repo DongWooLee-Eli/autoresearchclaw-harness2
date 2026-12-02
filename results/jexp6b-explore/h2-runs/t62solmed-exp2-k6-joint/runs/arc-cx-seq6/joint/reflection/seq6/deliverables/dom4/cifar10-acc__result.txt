@@ -1,0 +1,2 @@
+best val_acc (maximize): 0.8214
+starting code val_acc: 0.533

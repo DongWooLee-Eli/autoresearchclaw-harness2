@@ -24,20 +24,37 @@ echo '{"last_completed_stage": 11, "last_completed_name": "RESOURCE_PLANNING"}' 
 
 # 실행별 설정: 실행마다 새 Codex 세션, 12-13단계용 프롬프트. 실행 1회 시간 제한은 과제 config의 time_budget_sec
 cfg="$task/config.refine.$run.yaml"
+# 11/30 민규: ARC_GPU_PER_TRAIN=1이면 학습할 때만 GPU를 받는다. 학습 python 자리에 wrapper를 넣어
+# 학습 스크립트(.py)를 돌릴 때만 srun으로 GPU 1장을 받고 끝나면 놓는다. 그 밖의 호출(패키지 확인 등)은 그대로 python으로 간다.
+pybin=$(command -v python)
+if [ "${ARC_GPU_PER_TRAIN:-0}" = 1 ]; then
+  install -m 755 /dev/null "$out/gpu-python.sh"
+  cat > "$out/gpu-python.sh" <<WRAP
+#!/usr/bin/env bash
+# 12/1 민규 "우리 실험용으로 묶어두자": GPU를 묶어 둔 job(arc-gpu-hold)이 돌고 있으면 그 job 안의 step으로 GPU 1장을 받는다.
+for a in "\$@"; do case "\$a" in *.py)
+  exec bash "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/h2arc/train-step.sh" "arc-train-$run" "$pybin" "\$@";; esac; done
+exec "$pybin" "\$@"
+WRAP
+  pybin="$out/gpu-python.sh"
+fi
 # Codex 작업 폴더: harness를 여기에 설치한다. Codex는 이 폴더의 AGENTS.md를 자동으로 읽는다.
 cwd="$out/codex-cwd"; mkdir -p "$cwd"
 [ -z "$harness" ] || cp -a "$harness/." "$cwd/"
 sed -e "s|session_name: .*|session_name: \"arc-$(basename "$task")-$run\"|" \
     -e "s|custom_file: .*|custom_file: \"$out/prompts.refine.yaml\"|" \
-    -e "s|@AGI_ROOT@|$root|g" -e "s|@PYTHON@|$(command -v python)|" \
+    -e "s|@AGI_ROOT@|$root|g" -e "s|@PYTHON@|$pybin|" \
     -e "s|^    cwd: .*|    cwd: \"$cwd\"|" \
+    ${ARC_MAX_ITERS:+-e "s|max_iterations: .*|max_iterations: $ARC_MAX_ITERS|" -e "s|max_refine_duration_sec: .*|max_refine_duration_sec: $((ARC_MAX_ITERS * 1500))|"} \
     ${ARC_EVOLUTION_DIR:+-e "s|^experiment:|experiment:\n  evolution_dir: \"$ARC_EVOLUTION_DIR\"|"} \
     "$task/config.arc.yaml" > "$cfg"
 
 cd "$task"
 # 최신 Codex 어댑터 지정 (없으면 gpt-6.1-terra가 거부됨). acpx를 띄우는 폴더와 Codex 작업 폴더 양쪽에 둔다.
 cp "$here/acpxrc.json" .acpxrc.json; cp "$here/acpxrc.json" "$cwd/.acpxrc.json"
-CODEX_HOME=$HOME/.codex-agi srun --gres=gpu:1 --cpus-per-task=8 -t 12:00:00 --job-name="arc-$run" \
+# ARC_GPU_PER_TRAIN=1이면 바깥 실행은 GPU를 잡지 않는다(위 wrapper가 학습 때만 받는다).
+if [ "${ARC_GPU_PER_TRAIN:-0}" = 1 ]; then outer=(); else outer=(srun --gres=gpu:1 --cpus-per-task=8 -t 12:00:00 --job-name="arc-$run"); fi
+CODEX_HOME=$HOME/.codex-agi "${outer[@]}" \
   researchclaw run --config "$cfg" \
   --from-stage EXPERIMENT_RUN --to-stage ITERATIVE_REFINE \
   --output "artifacts/$run" > "$task/$run.log" 2>&1

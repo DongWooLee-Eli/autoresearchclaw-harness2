@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-01T17:47:12+00:00",
+  "mode": "sandbox",
+  "metric_key": "params",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 60362.0,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 6832.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.6,
+          "params": 6832.0
+        },
+        "elapsed_sec": 17.49436616199091,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0260\nepoch 1 train_loss 1.7340\nepoch 2 train_loss 1.6054\nepoch 3 train_loss 1.4983\nepoch 4 train_loss 1.4250\nepoch 5 train_loss 1.3689\nepoch 6 train_loss 1.3080\nepoch 7 train_loss 1.2874\nepoch 8 train_loss 1.2643\nepoch 9 train_loss 1.2532\n{\"val_acc\": 0.6, \"n_params\": 6832}\nval_acc: 0.6000\nparams: 6832\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 2352.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5278,
+          "params": 2352.0
+        },
+        "elapsed_sec": 24.005845715291798,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0499\nepoch 1 train_loss 1.7917\nepoch 2 train_loss 1.7180\nepoch 3 train_loss 1.6466\nepoch 4 train_loss 1.5937\nepoch 5 train_loss 1.5433\nepoch 6 train_loss 1.5050\nepoch 7 train_loss 1.4708\nepoch 8 train_loss 1.4666\nepoch 9 train_loss 1.4691\n{\"val_acc\": 0.5278, \"n_params\": 2352}\nval_acc: 0.5278\nparams: 2352\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1890.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5078,
+          "params": 1890.0
+        },
+        "elapsed_sec": 23.84103906992823,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0863\nepoch 1 train_loss 1.7789\nepoch 2 train_loss 1.7091\nepoch 3 train_loss 1.6705\nepoch 4 train_loss 1.6275\nepoch 5 train_loss 1.5828\nepoch 6 train_loss 1.5493\nepoch 7 train_loss 1.5189\nepoch 8 train_loss 1.5153\nepoch 9 train_loss 1.5071\n{\"val_acc\": 0.5078, \"n_params\": 1890}\nval_acc: 0.5078\nparams: 1890\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1730.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5164,
+          "params": 1730.0
+        },
+        "elapsed_sec": 26.242049566004425,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0687\nepoch 1 train_loss 1.8173\nepoch 2 train_loss 1.7205\nepoch 3 train_loss 1.6537\nepoch 4 train_loss 1.6031\nepoch 5 train_loss 1.5604\nepoch 6 train_loss 1.5359\nepoch 7 train_loss 1.5096\nepoch 8 train_loss 1.4968\nepoch 9 train_loss 1.4839\n{\"val_acc\": 0.5164, \"n_params\": 1730}\nval_acc: 0.5164\nparams: 1730\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1610.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5583,
+          "params": 1610.0
+        },
+        "elapsed_sec": 35.78856361890212,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0856\nepoch 1 train_loss 1.7951\nepoch 2 train_loss 1.6893\nepoch 3 train_loss 1.6219\nepoch 4 train_loss 1.5504\nepoch 5 train_loss 1.5206\nepoch 6 train_loss 1.4824\nepoch 7 train_loss 1.4466\nepoch 8 train_loss 1.4306\nepoch 9 train_loss 1.4274\n{\"val_acc\": 0.5583, \"n_params\": 1610}\nval_acc: 0.5583\nparams: 1610\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.4959,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 36.91217266069725,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.1193\nepoch 1 train_loss 1.8549\nepoch 2 train_loss 1.7745\nepoch 3 train_loss 1.7181\nepoch 4 train_loss 1.6568\nepoch 5 train_loss 1.6145\nepoch 6 train_loss 1.5828\nepoch 7 train_loss 1.5480\nepoch 8 train_loss 1.5419\nepoch 9 train_loss 1.5254\n{\"val_acc\": 0.4959, \"n_params\": 1256}\nval_acc: 0.4959\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1000000000.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.488,
+          "params": 1000000000.0
+        },
+        "elapsed_sec": 36.03996297856793,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0953\nepoch 1 train_loss 1.8400\nepoch 2 train_loss 1.7636\nepoch 3 train_loss 1.7137\nepoch 4 train_loss 1.6644\nepoch 5 train_loss 1.6265\nepoch 6 train_loss 1.5955\nepoch 7 train_loss 1.5692\nepoch 8 train_loss 1.5727\nepoch 9 train_loss 1.5565\n{\"val_acc\": 0.488, \"n_params\": 1354}\nval_acc: 0.4880\nparams: 1000000000\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1510.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5515,
+          "params": 1510.0
+        },
+        "elapsed_sec": 18.292041324079037,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0856\nepoch 1 train_loss 1.7951\nepoch 2 train_loss 1.6893\nepoch 3 train_loss 1.6219\nepoch 4 train_loss 1.5504\nepoch 5 train_loss 1.5206\nepoch 6 train_loss 1.5127\nepoch 7 train_loss 1.4806\nepoch 8 train_loss 1.4641\nepoch 9 train_loss 1.4411\n{\"val_acc\": 0.5515, \"n_params\": 1510}\nval_acc: 0.5515\nparams: 1510\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1385.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5379,
+          "params": 1385.0
+        },
+        "elapsed_sec": 24.00024250894785,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0856\nepoch 1 train_loss 1.7951\nepoch 2 train_loss 1.6893\nepoch 3 train_loss 1.6219\nepoch 4 train_loss 1.5504\nepoch 5 train_loss 1.5206\nepoch 6 train_loss 1.5655\nepoch 7 train_loss 1.5126\nepoch 8 train_loss 1.4933\nepoch 9 train_loss 1.4688\n{\"val_acc\": 0.5379, \"n_params\": 1385}\nval_acc: 0.5379\nparams: 1385\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 1329.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5154,
+          "params": 1329.0
+        },
+        "elapsed_sec": 37.47323727607727,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "epoch 0 train_loss 2.0856\nepoch 1 train_loss 1.7951\nepoch 2 train_loss 1.6893\nepoch 3 train_loss 1.6219\nepoch 4 train_loss 1.5504\nepoch 5 train_loss 1.5206\nepoch 6 train_loss 1.6414\nepoch 7 train_loss 1.5536\nepoch 8 train_loss 1.5259\nepoch 9 train_loss 1.4927\n{\"val_acc\": 0.5154, \"n_params\": 1329}\nval_acc: 0.5154\nparams: 1329\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 1329.0,
+  "best_version": "experiment_v10/",
+  "final_version": "experiment_final/"
+}

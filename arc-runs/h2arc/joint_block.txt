@@ -1,0 +1,138 @@
+
+
+# --- 과제 묶음 (H2ARC_JOINT, 11/30 민규) ---
+# 민규님: "과제 3개를 같이 해야하지 않을까? meta learning도 그러지않나. harness 1개에서 3개 다 진행하고 모두 올리는 쪽으로"
+# 과제 id "joint" 하나 = H2ARC_JOINT의 과제들. 실행 1회 = 과제마다 refine-only.sh(기준은 1번, 후보는 REPEATS번).
+# 점수 = 과제마다 (후보 평균 - 기준 harness 평균) / 기준 harness 표준편차를 방향에 맞춰 구하고 과제끼리 평균한다.
+# 과제마다 단위와 흔들림 크기가 달라(acc ±0.02, params ±50%) 그대로 평균하면 params가 점수를 정하기 때문이다.
+import shutil  # noqa: E402
+
+JOINT = [t for t in os.environ.get("H2ARC_JOINT", "").split(",") if t]
+JOINT_ID = "joint"
+
+
+class JointAdapter(RepeatAdapter):
+    def task_prompt(self, task_id):
+        if task_id != JOINT_ID:
+            return super().task_prompt(task_id)
+        parts = [f"## Task {i}: {t}\n\n" + super(JointAdapter, self).task_prompt(t) for i, t in enumerate(JOINT, 1)]
+        return (
+            f"The same harness is used, unchanged, on all {len(JOINT)} tasks below. Each run runs every task. "
+            "A harness is scored on all of them together: for each task, how far its mean result moves from "
+            "the starting harness's mean in units of the starting harness's run-to-run spread (better = positive), "
+            "averaged over the tasks.\n\n" + "\n\n".join(parts)
+        )
+
+    def task_files(self, task_id):
+        if task_id != JOINT_ID:
+            return super().task_files(task_id)
+        dst = self.root / "seeds" / JOINT_ID
+        if not dst.exists():
+            for t in JOINT:
+                shutil.copytree(super().task_files(t), dst / t)
+        return dst
+
+    def execute(self, task_id, harness_dir, run_id, *, timeout=None):
+        if task_id != JOINT_ID:
+            return super().execute(task_id, harness_dir, run_id, timeout=timeout)
+        n = 1 if harness_dir is None else REPEATS
+        jobs = [(t, i) for t in JOINT for i in range(1, n + 1)]
+        with ThreadPoolExecutor(len(jobs)) as pool:
+            dirs = list(pool.map(
+                lambda j: _BaseAdapter.execute(self, j[0], harness_dir, f"{run_id}-{j[0]}-r{j[1]}", timeout=timeout),
+                jobs))
+        agg = ARC_RUNS / "joint" / "artifacts" / ("h2-" + os.environ.get("H2ARC_TAG", "") + re.sub(r"[^A-Za-z0-9_.-]+", "-", run_id))
+        agg.mkdir(parents=True, exist_ok=True)
+        runs = {t: [str(d) for (tt, _), d in zip(jobs, dirs) if tt == t] for t in JOINT}
+        (agg / "joint.json").write_text(json.dumps(runs))
+        return agg
+
+    def _joint(self, run_dir):
+        f = Path(run_dir) / "joint.json"
+        return {t: [Path(p) for p in ps] for t, ps in json.loads(f.read_text()).items()} if f.exists() else None
+
+    def delivered(self, run_dir):
+        runs = self._joint(run_dir)
+        if runs is None:
+            return super().delivered(run_dir)
+        return all(_BaseAdapter.delivered(self, r) for rs in runs.values() for r in rs)
+
+    def _task_means(self, run_dir):
+        out = {}
+        for t, rs in self._joint(run_dir).items():
+            vals = [_BaseAdapter.best_metric(self, r) if _BaseAdapter.delivered(self, r) else None for r in rs]
+            out[t] = None if None in vals or not vals else vals
+        return out
+
+    def _base_stats(self, run_dir):
+        # 같은 과제 폴더의 기준 실행(…-base1, -base2, …) 묶음에서 과제별 평균과 표준편차를 구한다.
+        # 기준 실행은 이름 공간이 후보와 달라(agg3 대 seq3) 태그와 "-joint-base"로만 찾는다.
+        vals = {t: [] for t in JOINT}
+        pat = "h2-" + os.environ.get("H2ARC_TAG", "") + f"*-{JOINT_ID}-base*"
+        for b in sorted(Path(run_dir).parent.glob(pat)):
+            if (b / "joint.json").exists():
+                for t, v in self._task_means(b).items():
+                    if v:
+                        vals[t] += v
+        stats = {}
+        for t, v in vals.items():
+            if len(v) < 2:
+                return None
+            m = sum(v) / len(v)
+            sd = (sum((x - m) ** 2 for x in v) / (len(v) - 1)) ** 0.5
+            stats[t] = (m, sd if sd > 0 else abs(m) * 0.01 or 1.0)
+        return stats
+
+    def _task_scores(self, run_dir):
+        stats, means = self._base_stats(run_dir), self._task_means(run_dir)
+        if stats is None:
+            return None, means
+        sc = {}
+        for t, v in means.items():
+            if v is None:
+                return None, means
+            m, sd = stats[t]
+            sign = 1 if _direction(t) == "maximize" else -1
+            sc[t] = sign * (sum(v) / len(v) - m) / sd
+        return sc, means
+
+    def best_metric(self, run_dir):
+        if self._joint(run_dir) is None:
+            return super().best_metric(run_dir)
+        sc, _ = self._task_scores(run_dir)
+        return None if sc is None else sum(sc.values()) / len(sc)
+
+    def trajectory(self, run_dir, *, obs_trunc):
+        runs = self._joint(run_dir)
+        if runs is None:
+            return super().trajectory(run_dir, obs_trunc=obs_trunc)
+        sc, means = self._task_scores(run_dir)
+        out = [f"# Joint score (mean over tasks of standardized gain vs the starting harness): {self.best_metric(run_dir)}"]
+        for t, rs in runs.items():
+            out.append(f"\n# ===== Task {t}: results {means[t]}, standardized gain {None if sc is None else sc[t]} =====")
+            for i, r in enumerate(rs, 1):
+                out.append(f"\n## {t}, run {i} of {len(rs)}\n" + _BaseAdapter.trajectory(self, r, obs_trunc=obs_trunc))
+        return "\n".join(out)
+
+    def deliverable_files(self, run_dir):
+        runs = self._joint(run_dir)
+        if runs is None:
+            return super().deliverable_files(run_dir)
+        sc, means = self._task_scores(run_dir)
+        files = {"result.txt": f"joint score: {self.best_metric(run_dir)}\nper task results: {means}\nper task standardized gain: {sc}\n"}
+        for t, rs in runs.items():
+            for n, txt in _BaseAdapter.deliverable_files(self, rs[0]).items():
+                files[f"{t}/{n}"] = txt  # 코드는 과제마다 첫 반복의 것
+        return files
+
+
+_direction_task = _direction
+
+
+def _direction(task_id):  # noqa: F811  joint 점수는 높을수록 좋다
+    return "maximize" if task_id == JOINT_ID else _direction_task(task_id)
+
+
+if JOINT:
+    assert REPEATS > 1, "H2ARC_JOINT는 H2ARC_REPEATS>1과 함께 쓴다(최종 후보를 평균 점수로 고른다)"
+    ArcAdapter = JointAdapter  # run.py가 가져가는 이름

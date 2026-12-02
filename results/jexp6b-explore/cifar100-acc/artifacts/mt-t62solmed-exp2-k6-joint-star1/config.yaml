@@ -1,0 +1,54 @@
+project:
+  name: "cifar100-acc"
+  mode: "full-auto"
+
+research:
+  topic: "Maximizing validation accuracy of an image classifier trained from scratch on a 5,000-image CIFAR-100 subset (100 classes) within 10 training epochs"
+  domains:
+    - "machine-learning"
+
+runtime:
+  timezone: "Asia/Seoul"
+  max_parallel_tasks: 1
+  retry_limit: 2
+
+notifications:
+  channel: "console"
+  target: ""
+
+knowledge_base:
+  backend: "markdown"
+  root: "docs/kb"
+
+llm:
+  provider: "acp"
+  acp:
+    agent: "codex"
+    cwd: "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/cifar100-acc/artifacts/mt-t62solmed-exp2-k6-joint-star1/codex-cwd"
+    session_name: "arc-cifar100-acc-mt-t62solmed-exp2-k6-joint-star1"
+    acpx_command: "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/acpx-paced.sh"
+    timeout_sec: 1800
+    tools: true      # 13단계의 Codex가 작업 폴더에서 파일·명령을 쓴다 (harness의 skill·script·hook이 살아난다)
+    max_turns: 40
+
+experiment:
+  mode: "sandbox"
+  time_budget_sec: 300
+  max_iterations: 10
+  max_refine_duration_sec: 15000
+  metric_key: "val_acc"
+  metric_direction: "maximize"
+  sandbox:
+    python_path: "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/cifar100-acc/artifacts/mt-t62solmed-exp2-k6-joint-star1/gpu-python.sh"
+    gpu_required: true
+    allowed_imports: [math, random, json, csv, time, os, numpy, torch, torchvision, sklearn]
+    max_memory_mb: 16384
+  opencode:
+    enabled: false
+  benchmark_agent:
+    enabled: false
+  repair:
+    use_opencode: false
+
+prompts:
+  custom_file: "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/arc-runs/cifar100-acc/artifacts/mt-t62solmed-exp2-k6-joint-star1/prompts.refine.yaml"

@@ -1,0 +1,47 @@
+blocks:
+  dataset_guidance: &rules |
+
+    ## Fixed task rules (MANDATORY; overrides any other dataset instruction)
+    This experiment runs directly on a host machine, NOT in Docker. The path /opt/datasets does NOT exist; never use it.
+    - Data: torchvision.datasets.CIFAR100(root='@AGI_ROOT@/agi-harness2/cifar100/data', train=True, download=False). Already on disk; no downloads.
+    - Split: torch.utils.data.random_split(full, [5000, 10000, 35000], generator=torch.Generator().manual_seed(0)) -> train 5,000 / val 10,000 / rest unused. Keep exactly this split.
+    - Never load or use the official test set (train=False).
+    - At most 10 epochs over the 5,000 training images. No pretrained weights, no external data.
+    - Score: val_acc on the 10,000 validation images after training; print it as 'val_acc: <value>'.
+  setup_script_guidance: *rules
+  network_disabled_guidance: *rules
+sub_prompts:
+  iterative_improve:
+    system: "Use ```filename:xxx.py format for each file you return."
+    user: |
+      Rewrite request for the training code below.
+      Return the improved files using ```filename:xxx.py format for each file. The entry point must stay main.py.
+      Primary metric key: {metric_key}
+      Metric direction: {metric_direction}
+      Task: {topic}
+      {exp_plan_anchor}{condition_coverage_hint}
+      FIXED TASK RULES (never change):
+      - Data: torchvision.datasets.CIFAR100(root='@AGI_ROOT@/agi-harness2/cifar100/data', train=True, download=False). The path /opt/datasets does not exist; never use it.
+      - Split: random_split(full, [5000, 10000, 35000], generator=torch.Generator().manual_seed(0)) -> train 5,000 / val 10,000 / rest unused.
+      - Never load or use the official test set (train=False). Never train on validation images.
+      - At most 10 epochs over the 5,000 training images. No pretrained weights, no external data.
+      - main.py performs ONE training run and must finish within 5 minutes on one RTX 3090.
+      - The score is val_acc on all 10,000 validation images after training. Print it on the last line as: val_acc: <value>
+      WHAT YOU MAY CHANGE: anything else - model architecture, optimizer, learning-rate schedule, batch size, augmentation, regularization, mixed precision.
+      The returned code must not use subprocess, os.system, eval, exec, or any network/shell calls.
+      Commands you run yourself are for short checks only (well under a minute each). Never train models yourself to compare settings: the pipeline runs the returned code and measures it.
+
+      Current project files:
+      {files_context}
+      Run summaries (JSON):
+      {run_summaries}
+  iterative_repair:
+    system: "Use ```filename:xxx.py format for each file you return."
+    user: |
+      Fix all validation issues in main.py and return corrected Python code only.
+
+      ## Validation Issues
+      {issue_text}
+
+      ## All Project Files
+      {all_files_ctx}

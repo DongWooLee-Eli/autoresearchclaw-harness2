@@ -1,0 +1,6 @@
+{
+  "source": "stdout_parsed",
+  "metrics": {
+    "val_acc": 0.1899
+  }
+}

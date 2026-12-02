@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-01T17:46:45+00:00",
+  "mode": "sandbox",
+  "metric_key": "steps",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 370.0,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 77.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5022,
+          "steps": 77.0
+        },
+        "elapsed_sec": 8.856411559972912,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9677 val_acc 0.2956\nstep 25 train_loss 1.9115 val_acc 0.3058\nstep 30 train_loss 1.7784 val_acc 0.3623\nstep 35 train_loss 1.5967 val_acc 0.3786\nstep 40 train_loss 1.5558 val_acc 0.3748\nstep 45 train_loss 1.6296 val_acc 0.3733\nstep 50 train_loss 1.4649 val_acc 0.3847\nstep 55 train_loss 1.5355 val_acc 0.4061\nstep 60 train_loss 1.6494 val_acc 0.4611\nstep 62 train_loss 1.6389 val_acc 0.4636\nstep 64 train_loss 1.4286 val_acc 0.4473\nstep 69 train_loss 1.5249 val_acc 0.4635\nstep 71 train_loss 1.3831 val_acc 0.4614\nstep 73 train_loss 1.3631 val_acc 0.4671\nstep 75 train_loss 1.8095 val_acc 0.4841\nstep 77 train_loss 1.4094 val_acc 0.5022\n{\"val_acc\": 0.5022, \"steps\": 77}\nval_acc: 0.5022\nsteps: 77\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 118.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.508,
+          "steps": 118.0
+        },
+        "elapsed_sec": 12.916782905813307,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 21 train_loss 1.8780 val_acc 0.2769\nstep 25 train_loss 1.8330 val_acc 0.2713\nstep 29 train_loss 1.7512 val_acc 0.3012\nstep 33 train_loss 1.9498 val_acc 0.3370\nstep 37 train_loss 1.5100 val_acc 0.3409\nstep 41 train_loss 1.6270 val_acc 0.3443\nstep 45 train_loss 1.6367 val_acc 0.3981\nstep 46 train_loss 1.5958 val_acc 0.4047\nstep 47 train_loss 1.9111 val_acc 0.4043\nstep 48 train_loss 1.5688 val_acc 0.4008\nstep 49 train_loss 1.6469 val_acc 0.3946\nstep 50 train_loss 1.4910 val_acc 0.3872\nstep 51 train_loss 1.5865 val_acc 0.3879\nstep 52 train_loss 1.6881 val_acc 0.3838\nstep 53 train_loss 1.5993 val_acc 0.3775\nstep 54 train_loss 1.7304 val_acc 0.3754\nstep 55 train_loss 1.5621 val_acc 0.3790\nstep 56 train_loss 1.5721 val_acc 0.3806\nstep 57 train_loss 1.4857 val_acc 0.3979\nstep 58 train_loss 1.5642 val_acc 0.4020\nstep 59 train_loss 1.5984 val_acc 0.4142\nstep 60 train_loss 1.5844 val_acc 0.4315\nstep 61 train_loss 1.5791 val_acc 0.4353\nstep 62 train_loss 1.5078 val_acc 0.4316\nstep 63 train_loss 1.7274 val_acc 0.4314\nstep 64 train_loss 1.5246 val_acc 0.4374\nstep 65 train_loss 1.4955 val_acc 0.4401\nstep 66 train_loss 1.4092 val_acc 0.4388\nstep 67 train_loss 1.4180 val_acc 0.4435\nstep 68 train_loss 1.5729 val_acc 0.4462\nstep 69 train_loss 1.6881 val_acc 0.4405\nstep 70 train_loss 1.2962 val_acc 0.4251\nstep 71 train_loss 1.4966 val_acc 0.4209\nstep 72 train_loss 1.6660 val_acc 0.4162\nstep 73 train_loss 1.4216 val_acc 0.4202\nstep 74 train_loss 1.3704 val_acc 0.4251\nstep 75 train_loss 1.7293 val_acc 0.4233\nstep 76 train_loss 1.6304 val_acc 0.4337\nstep 77 train_loss 1.4085 val_acc 0.4412\nstep 78 train_loss 1.5291 val_acc 0.4506\nstep 79 train_loss 1.2912 val_acc 0.4480\nstep 80 train_loss 1.5183 val_acc 0.4456\nstep 81 train_loss 1.4232 val_acc 0.4432\nstep 82 train_loss 1.4079 val_acc 0.4504\nstep 83 train_loss 1.7282 val_acc 0.4559\nstep 84 train_loss 1.1806 val_acc 0.4593\nstep 85 train_loss 1.4047 val_acc 0.4629\nstep 86 train_loss 1.5547 val_acc 0.4677\nstep 87 train_loss 1.3851 val_acc 0.4668\nstep 88 train_loss 1.2362 val_acc 0.4625\nstep 89 train_loss 1.3202 val_acc 0.4601\nstep 90 train_loss 1.4485 val_acc 0.4584\nstep 91 train_loss 1.2829 val_acc 0.4563\nstep 92 train_loss 1.3308 val_acc 0.4572\nstep 93 train_loss 1.2202 val_acc 0.4612\nstep 94 train_loss 1.3077 val_acc 0.4641\nstep 95 train_loss 1.3136 val_acc 0.4723\nstep 96 train_loss 1.5150 val_acc 0.4798\nstep 97 train_loss 1.5402 val_acc 0.4844\nstep 98 train_loss 1.4449 val_acc 0.4849\nstep 99 train_loss 1.4518 val_acc 0.4867\nstep 100 train_loss 1.4018 val_acc 0.4862\nstep 101 train_loss 1.6564 val_acc 0.4903\nstep 102 train_loss 1.3041 val_acc 0.4922\nstep 103 train_loss 1.1893 val_acc 0.4888\nstep 104 train_loss 1.3980 val_acc 0.4832\nstep 105 train_loss 1.3030 val_acc 0.4740\nstep 106 train_loss 1.2286 val_acc 0.4684\nstep 107 train_loss 1.4317 val_acc 0.4647\nstep 108 train_loss 1.5043 val_acc 0.4672\nstep 109 train_loss 1.5281 val_acc 0.4748\nstep 110 train_loss 1.2877 val_acc 0.4837\nstep 118 train_loss 1.5851 val_acc 0.5080\n{\"val_acc\": 0.508, \"steps\": 118}\nval_acc: 0.5080\nsteps: 118\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 77.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5023,
+          "steps": 77.0
+        },
+        "elapsed_sec": 16.36729488009587,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9677 val_acc 0.2958\nstep 25 train_loss 1.9115 val_acc 0.3061\nstep 30 train_loss 1.7784 val_acc 0.3617\nstep 35 train_loss 1.5967 val_acc 0.3790\nstep 40 train_loss 1.5558 val_acc 0.3761\nstep 45 train_loss 1.6296 val_acc 0.3743\nstep 50 train_loss 1.4649 val_acc 0.3853\nstep 54 train_loss 1.6001 val_acc 0.4228\nstep 55 train_loss 1.5355 val_acc 0.4057\nstep 56 train_loss 1.5834 val_acc 0.3912\nstep 57 train_loss 1.4374 val_acc 0.3955\nstep 58 train_loss 1.6184 val_acc 0.4088\nstep 59 train_loss 1.6049 val_acc 0.4329\nstep 60 train_loss 1.6494 val_acc 0.4607\nstep 61 train_loss 1.4637 val_acc 0.4651\nstep 62 train_loss 1.6389 val_acc 0.4649\nstep 63 train_loss 1.6353 val_acc 0.4563\nstep 64 train_loss 1.4286 val_acc 0.4475\nstep 65 train_loss 1.5690 val_acc 0.4374\nstep 66 train_loss 1.4173 val_acc 0.4242\nstep 67 train_loss 1.3504 val_acc 0.4265\nstep 68 train_loss 1.4630 val_acc 0.4535\nstep 69 train_loss 1.5249 val_acc 0.4649\nstep 70 train_loss 1.3584 val_acc 0.4673\nstep 71 train_loss 1.3831 val_acc 0.4634\nstep 72 train_loss 1.6236 val_acc 0.4663\nstep 73 train_loss 1.3631 val_acc 0.4681\nstep 74 train_loss 1.3887 val_acc 0.4811\nstep 75 train_loss 1.8095 val_acc 0.4857\nstep 76 train_loss 1.5531 val_acc 0.4958\nstep 77 train_loss 1.4094 val_acc 0.5023\n{\"val_acc\": 0.5023, \"steps\": 77}\nval_acc: 0.5023\nsteps: 77\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 90.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5051,
+          "steps": 90.0
+        },
+        "elapsed_sec": 11.065808272920549,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.7316 val_acc 0.3273\nstep 24 train_loss 1.9417 val_acc 0.3435\nstep 28 train_loss 1.6776 val_acc 0.3239\nstep 32 train_loss 1.7108 val_acc 0.3687\nstep 36 train_loss 1.6874 val_acc 0.3726\nstep 40 train_loss 1.6376 val_acc 0.4007\nstep 44 train_loss 1.4934 val_acc 0.4092\nstep 48 train_loss 1.5276 val_acc 0.3959\nstep 49 train_loss 1.4360 val_acc 0.3971\nstep 50 train_loss 1.5152 val_acc 0.4076\nstep 51 train_loss 1.6384 val_acc 0.4153\nstep 52 train_loss 1.2878 val_acc 0.4286\nstep 53 train_loss 1.5604 val_acc 0.4395\nstep 54 train_loss 1.6901 val_acc 0.4338\nstep 55 train_loss 1.5074 val_acc 0.4308\nstep 56 train_loss 1.3936 val_acc 0.4341\nstep 57 train_loss 1.4251 val_acc 0.4426\nstep 58 train_loss 1.6354 val_acc 0.4474\nstep 59 train_loss 1.5005 val_acc 0.4453\nstep 60 train_loss 1.5318 val_acc 0.4417\nstep 61 train_loss 1.3759 val_acc 0.4373\nstep 62 train_loss 1.4959 val_acc 0.4206\nstep 63 train_loss 1.4659 val_acc 0.4197\nstep 64 train_loss 1.4737 val_acc 0.4266\nstep 65 train_loss 1.5143 val_acc 0.4374\nstep 66 train_loss 1.5749 val_acc 0.4427\nstep 67 train_loss 1.3982 val_acc 0.4490\nstep 68 train_loss 1.5530 val_acc 0.4568\nstep 69 train_loss 1.5078 val_acc 0.4626\nstep 70 train_loss 1.2848 val_acc 0.4681\nstep 71 train_loss 1.3998 val_acc 0.4661\nstep 72 train_loss 1.3685 val_acc 0.4557\nstep 73 train_loss 1.5869 val_acc 0.4492\nstep 74 train_loss 1.3204 val_acc 0.4476\nstep 75 train_loss 1.5751 val_acc 0.4527\nstep 76 train_loss 1.3907 val_acc 0.4603\nstep 77 train_loss 1.5280 val_acc 0.4669\nstep 78 train_loss 1.3008 val_acc 0.4672\nstep 79 train_loss 1.8877 val_acc 0.4524\nstep 80 train_loss 1.3017 val_acc 0.4477\nstep 81 train_loss 1.3136 val_acc 0.4552\nstep 82 train_loss 1.7352 val_acc 0.4581\nstep 83 train_loss 1.4474 val_acc 0.4594\nstep 84 train_loss 1.2396 val_acc 0.4640\nstep 85 train_loss 1.4601 val_acc 0.4530\nstep 86 train_loss 1.3458 val_acc 0.4493\nstep 87 train_loss 1.3769 val_acc 0.4548\nstep 88 train_loss 1.3425 val_acc 0.4701\nstep 89 train_loss 1.4711 val_acc 0.4932\nstep 90 train_loss 1.5977 val_acc 0.5051\n{\"val_acc\": 0.5051, \"steps\": 90}\nval_acc: 0.5051\nsteps: 90\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 86.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5065,
+          "steps": 86.0
+        },
+        "elapsed_sec": 11.267138429917395,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9677 val_acc 0.2956\nstep 25 train_loss 1.9115 val_acc 0.3058\nstep 30 train_loss 1.7784 val_acc 0.3623\nstep 35 train_loss 1.5967 val_acc 0.3786\nstep 40 train_loss 1.5560 val_acc 0.3750\nstep 45 train_loss 1.6303 val_acc 0.3760\nstep 48 train_loss 1.5032 val_acc 0.3831\nstep 49 train_loss 1.5399 val_acc 0.3884\nstep 50 train_loss 1.4484 val_acc 0.3908\nstep 51 train_loss 1.5699 val_acc 0.4091\nstep 52 train_loss 1.6722 val_acc 0.4253\nstep 53 train_loss 1.5327 val_acc 0.4327\nstep 54 train_loss 1.5905 val_acc 0.4338\nstep 55 train_loss 1.5153 val_acc 0.4329\nstep 56 train_loss 1.5735 val_acc 0.4292\nstep 57 train_loss 1.4038 val_acc 0.4252\nstep 58 train_loss 1.6052 val_acc 0.4298\nstep 59 train_loss 1.5882 val_acc 0.4406\nstep 60 train_loss 1.5945 val_acc 0.4572\nstep 61 train_loss 1.5049 val_acc 0.4702\nstep 62 train_loss 1.5984 val_acc 0.4764\nstep 63 train_loss 1.6011 val_acc 0.4776\nstep 64 train_loss 1.4469 val_acc 0.4827\nstep 65 train_loss 1.5266 val_acc 0.4823\nstep 66 train_loss 1.3491 val_acc 0.4798\nstep 67 train_loss 1.2912 val_acc 0.4749\nstep 68 train_loss 1.3881 val_acc 0.4765\nstep 69 train_loss 1.5608 val_acc 0.4769\nstep 70 train_loss 1.3422 val_acc 0.4779\nstep 71 train_loss 1.3777 val_acc 0.4734\nstep 72 train_loss 1.5784 val_acc 0.4692\nstep 73 train_loss 1.3408 val_acc 0.4758\nstep 74 train_loss 1.3495 val_acc 0.4800\nstep 75 train_loss 1.6602 val_acc 0.4753\nstep 76 train_loss 1.4800 val_acc 0.4787\nstep 77 train_loss 1.3772 val_acc 0.4897\nstep 78 train_loss 1.3375 val_acc 0.4973\nstep 79 train_loss 1.2364 val_acc 0.4948\nstep 80 train_loss 1.5375 val_acc 0.4872\nstep 81 train_loss 1.3607 val_acc 0.4754\nstep 82 train_loss 1.3447 val_acc 0.4713\nstep 83 train_loss 1.7132 val_acc 0.4745\nstep 84 train_loss 1.1404 val_acc 0.4836\nstep 85 train_loss 1.2126 val_acc 0.4960\nstep 86 train_loss 1.6223 val_acc 0.5065\n{\"val_acc\": 0.5065, \"steps\": 86}\nval_acc: 0.5065\nsteps: 86\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 76.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5062,
+          "steps": 76.0
+        },
+        "elapsed_sec": 10.516805547755212,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9496 val_acc 0.2671\nstep 24 train_loss 1.8235 val_acc 0.2732\nstep 28 train_loss 1.9504 val_acc 0.3648\nstep 32 train_loss 1.6437 val_acc 0.3496\nstep 36 train_loss 1.8107 val_acc 0.3757\nstep 40 train_loss 1.6115 val_acc 0.4044\nstep 41 train_loss 1.4451 val_acc 0.4086\nstep 42 train_loss 1.5584 val_acc 0.4153\nstep 43 train_loss 1.5888 val_acc 0.4241\nstep 44 train_loss 1.4668 val_acc 0.4249\nstep 45 train_loss 1.6071 val_acc 0.4235\nstep 46 train_loss 1.6456 val_acc 0.4298\nstep 47 train_loss 1.9002 val_acc 0.4301\nstep 48 train_loss 1.4678 val_acc 0.4241\nstep 49 train_loss 1.6226 val_acc 0.4164\nstep 50 train_loss 1.3933 val_acc 0.4087\nstep 51 train_loss 1.5437 val_acc 0.4152\nstep 52 train_loss 1.6932 val_acc 0.4301\nstep 53 train_loss 1.6163 val_acc 0.4515\nstep 54 train_loss 1.5608 val_acc 0.4569\nstep 55 train_loss 1.4270 val_acc 0.4341\nstep 56 train_loss 1.5747 val_acc 0.4265\nstep 57 train_loss 1.3577 val_acc 0.4253\nstep 58 train_loss 1.4797 val_acc 0.4302\nstep 59 train_loss 1.5404 val_acc 0.4461\nstep 60 train_loss 1.6386 val_acc 0.4538\nstep 61 train_loss 1.4471 val_acc 0.4460\nstep 62 train_loss 1.5468 val_acc 0.4337\nstep 63 train_loss 1.6797 val_acc 0.4321\nstep 64 train_loss 1.5010 val_acc 0.4395\nstep 65 train_loss 1.5676 val_acc 0.4467\nstep 66 train_loss 1.4183 val_acc 0.4470\nstep 67 train_loss 1.2559 val_acc 0.4625\nstep 68 train_loss 1.4369 val_acc 0.4726\nstep 69 train_loss 1.4872 val_acc 0.4656\nstep 70 train_loss 1.2219 val_acc 0.4414\nstep 71 train_loss 1.3689 val_acc 0.4361\nstep 72 train_loss 1.7552 val_acc 0.4310\nstep 73 train_loss 1.4388 val_acc 0.4424\nstep 74 train_loss 1.4654 val_acc 0.4655\nstep 75 train_loss 1.6704 val_acc 0.4842\nstep 76 train_loss 1.4751 val_acc 0.5062\n{\"val_acc\": 0.5062, \"steps\": 76}\nval_acc: 0.5062\nsteps: 76\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 77.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5027,
+          "steps": 77.0
+        },
+        "elapsed_sec": 16.828217050991952,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 2.0608 val_acc 0.3152\nstep 24 train_loss 1.6708 val_acc 0.3120\nstep 28 train_loss 1.8658 val_acc 0.3406\nstep 32 train_loss 1.4635 val_acc 0.4046\nstep 36 train_loss 1.6992 val_acc 0.3508\nstep 40 train_loss 1.6943 val_acc 0.4141\nstep 41 train_loss 1.5178 val_acc 0.3991\nstep 42 train_loss 1.5482 val_acc 0.3798\nstep 43 train_loss 1.5418 val_acc 0.3710\nstep 44 train_loss 1.5788 val_acc 0.3707\nstep 45 train_loss 1.6155 val_acc 0.4016\nstep 46 train_loss 1.4777 val_acc 0.4260\nstep 47 train_loss 1.9051 val_acc 0.4547\nstep 48 train_loss 1.2865 val_acc 0.4440\nstep 49 train_loss 1.6056 val_acc 0.4290\nstep 50 train_loss 1.3930 val_acc 0.4189\nstep 51 train_loss 1.6498 val_acc 0.4204\nstep 52 train_loss 1.5925 val_acc 0.4215\nstep 53 train_loss 1.5650 val_acc 0.4311\nstep 54 train_loss 1.5373 val_acc 0.4416\nstep 55 train_loss 1.3985 val_acc 0.4519\nstep 56 train_loss 1.5609 val_acc 0.4529\nstep 57 train_loss 1.3067 val_acc 0.4572\nstep 58 train_loss 1.5087 val_acc 0.4609\nstep 59 train_loss 1.5461 val_acc 0.4743\nstep 60 train_loss 1.6559 val_acc 0.4838\nstep 61 train_loss 1.4076 val_acc 0.4632\nstep 62 train_loss 1.5754 val_acc 0.4449\nstep 63 train_loss 1.5951 val_acc 0.4345\nstep 64 train_loss 1.5123 val_acc 0.4391\nstep 65 train_loss 1.4061 val_acc 0.4361\nstep 66 train_loss 1.3859 val_acc 0.4380\nstep 67 train_loss 1.2824 val_acc 0.4394\nstep 68 train_loss 1.3698 val_acc 0.4517\nstep 69 train_loss 1.5100 val_acc 0.4681\nstep 70 train_loss 1.2444 val_acc 0.4807\nstep 71 train_loss 1.4189 val_acc 0.4828\nstep 72 train_loss 1.7263 val_acc 0.4788\nstep 73 train_loss 1.4598 val_acc 0.4731\nstep 74 train_loss 1.3794 val_acc 0.4739\nstep 75 train_loss 1.6140 val_acc 0.4777\nstep 76 train_loss 1.5146 val_acc 0.4940\nstep 77 train_loss 1.3917 val_acc 0.5027\n{\"val_acc\": 0.5027, \"steps\": 77}\nval_acc: 0.5027\nsteps: 77\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 126.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5008,
+          "steps": 126.0
+        },
+        "elapsed_sec": 15.137753103859723,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 2.0227 val_acc 0.2568\nstep 24 train_loss 1.9932 val_acc 0.2667\nstep 28 train_loss 1.9288 val_acc 0.2568\nstep 32 train_loss 1.7697 val_acc 0.3005\nstep 36 train_loss 1.8117 val_acc 0.3224\nstep 37 train_loss 1.5310 val_acc 0.3230\nstep 38 train_loss 1.8777 val_acc 0.3278\nstep 39 train_loss 1.7095 val_acc 0.3411\nstep 40 train_loss 1.8234 val_acc 0.3515\nstep 41 train_loss 1.5820 val_acc 0.3559\nstep 42 train_loss 1.6141 val_acc 0.3647\nstep 43 train_loss 1.7517 val_acc 0.3730\nstep 44 train_loss 1.5544 val_acc 0.3735\nstep 45 train_loss 1.8365 val_acc 0.3817\nstep 46 train_loss 1.6479 val_acc 0.3833\nstep 47 train_loss 2.0620 val_acc 0.3764\nstep 48 train_loss 1.5751 val_acc 0.3524\nstep 49 train_loss 1.7921 val_acc 0.3323\nstep 50 train_loss 1.6454 val_acc 0.3298\nstep 51 train_loss 1.7266 val_acc 0.3551\nstep 52 train_loss 1.8254 val_acc 0.3803\nstep 53 train_loss 1.8122 val_acc 0.3956\nstep 54 train_loss 1.6895 val_acc 0.3898\nstep 55 train_loss 1.5731 val_acc 0.3677\nstep 56 train_loss 1.6653 val_acc 0.3536\nstep 57 train_loss 1.4973 val_acc 0.3521\nstep 58 train_loss 1.7863 val_acc 0.3553\nstep 59 train_loss 1.7212 val_acc 0.3675\nstep 60 train_loss 1.8088 val_acc 0.3893\nstep 61 train_loss 1.5643 val_acc 0.3933\nstep 62 train_loss 1.7066 val_acc 0.3919\nstep 63 train_loss 1.8079 val_acc 0.3920\nstep 64 train_loss 1.5569 val_acc 0.3924\nstep 65 train_loss 1.6959 val_acc 0.3871\nstep 66 train_loss 1.4488 val_acc 0.3868\nstep 67 train_loss 1.4943 val_acc 0.3877\nstep 68 train_loss 1.6696 val_acc 0.3885\nstep 69 train_loss 1.6834 val_acc 0.3970\nstep 70 train_loss 1.4004 val_acc 0.3865\nstep 71 train_loss 1.5897 val_acc 0.3791\nstep 72 train_loss 1.6037 val_acc 0.3649\nstep 73 train_loss 1.6275 val_acc 0.3864\nstep 74 train_loss 1.5570 val_acc 0.4056\nstep 75 train_loss 1.9084 val_acc 0.4304\nstep 76 train_loss 1.7073 val_acc 0.4506\nstep 77 train_loss 1.4051 val_acc 0.4520\nstep 78 train_loss 1.5984 val_acc 0.4364\nstep 79 train_loss 1.4403 val_acc 0.4212\nstep 80 train_loss 1.8356 val_acc 0.3949\nstep 81 train_loss 1.4455 val_acc 0.3828\nstep 82 train_loss 1.5318 val_acc 0.3798\nstep 83 train_loss 1.9176 val_acc 0.3907\nstep 84 train_loss 1.4613 val_acc 0.4092\nstep 85 train_loss 1.3871 val_acc 0.4244\nstep 86 train_loss 1.6692 val_acc 0.4349\nstep 87 train_loss 1.4081 val_acc 0.4368\nstep 88 train_loss 1.3743 val_acc 0.4266\nstep 89 train_loss 1.4935 val_acc 0.4183\nstep 90 train_loss 1.4957 val_acc 0.4140\nstep 91 train_loss 1.4669 val_acc 0.4122\nstep 92 train_loss 1.4283 val_acc 0.4118\nstep 93 train_loss 1.3616 val_acc 0.4225\nstep 94 train_loss 1.5461 val_acc 0.4314\nstep 95 train_loss 1.5831 val_acc 0.4326\nstep 96 train_loss 1.5136 val_acc 0.4327\nstep 97 train_loss 1.5948 val_acc 0.4342\nstep 98 train_loss 1.5019 val_acc 0.4406\nstep 99 train_loss 1.6065 val_acc 0.4516\nstep 100 train_loss 1.5741 val_acc 0.4606\nstep 101 train_loss 1.7273 val_acc 0.4591\nstep 102 train_loss 1.4966 val_acc 0.4573\nstep 103 train_loss 1.2808 val_acc 0.4498\nstep 104 train_loss 1.4569 val_acc 0.4425\nstep 105 train_loss 1.3345 val_acc 0.4312\nstep 106 train_loss 1.4300 val_acc 0.4332\nstep 107 train_loss 1.5435 val_acc 0.4351\nstep 108 train_loss 1.5200 val_acc 0.4414\nstep 109 train_loss 1.6368 val_acc 0.4455\nstep 110 train_loss 1.4974 val_acc 0.4546\nstep 118 train_loss 1.6716 val_acc 0.4961\nstep 120 train_loss 1.4730 val_acc 0.4964\nstep 122 train_loss 1.5909 val_acc 0.4826\nstep 124 train_loss 1.3175 val_acc 0.4936\nstep 126 train_loss 1.5062 val_acc 0.5008\n{\"val_acc\": 0.5008, \"steps\": 126}\nval_acc: 0.5008\nsteps: 126\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 77.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5045,
+          "steps": 77.0
+        },
+        "elapsed_sec": 9.695077876094729,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9496 val_acc 0.2671\nstep 24 train_loss 1.8235 val_acc 0.2732\nstep 28 train_loss 1.9504 val_acc 0.3648\nstep 32 train_loss 1.6437 val_acc 0.3496\nstep 36 train_loss 1.8107 val_acc 0.3757\nstep 40 train_loss 1.6115 val_acc 0.4044\nstep 44 train_loss 1.4668 val_acc 0.4249\nstep 48 train_loss 1.4678 val_acc 0.4473\nstep 49 train_loss 1.6226 val_acc 0.4339\nstep 50 train_loss 1.3933 val_acc 0.4201\nstep 51 train_loss 1.5437 val_acc 0.4270\nstep 52 train_loss 1.6932 val_acc 0.4345\nstep 53 train_loss 1.6163 val_acc 0.4486\nstep 54 train_loss 1.5608 val_acc 0.4483\nstep 55 train_loss 1.4270 val_acc 0.4387\nstep 56 train_loss 1.5747 val_acc 0.4266\nstep 57 train_loss 1.3577 val_acc 0.4262\nstep 58 train_loss 1.4797 val_acc 0.4297\nstep 59 train_loss 1.5404 val_acc 0.4468\nstep 60 train_loss 1.6386 val_acc 0.4680\nstep 61 train_loss 1.4471 val_acc 0.4803\nstep 62 train_loss 1.5468 val_acc 0.4697\nstep 63 train_loss 1.6797 val_acc 0.4563\nstep 64 train_loss 1.5010 val_acc 0.4608\nstep 65 train_loss 1.5676 val_acc 0.4647\nstep 66 train_loss 1.4183 val_acc 0.4681\nstep 67 train_loss 1.2559 val_acc 0.4784\nstep 68 train_loss 1.4369 val_acc 0.4919\nstep 69 train_loss 1.4872 val_acc 0.4929\nstep 70 train_loss 1.2219 val_acc 0.4772\nstep 71 train_loss 1.3689 val_acc 0.4573\nstep 72 train_loss 1.7552 val_acc 0.4490\nstep 73 train_loss 1.4388 val_acc 0.4504\nstep 74 train_loss 1.4654 val_acc 0.4576\nstep 75 train_loss 1.6704 val_acc 0.4679\nstep 76 train_loss 1.4751 val_acc 0.4868\nstep 77 train_loss 1.3704 val_acc 0.5045\n{\"val_acc\": 0.5045, \"steps\": 77}\nval_acc: 0.5045\nsteps: 77\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 77.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.504,
+          "steps": 77.0
+        },
+        "elapsed_sec": 15.867134070955217,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "step 20 train_loss 1.9496 val_acc 0.2671\nstep 24 train_loss 1.8235 val_acc 0.2732\nstep 28 train_loss 1.9504 val_acc 0.3648\nstep 32 train_loss 1.6437 val_acc 0.3496\nstep 36 train_loss 1.8107 val_acc 0.3757\nstep 40 train_loss 1.6115 val_acc 0.4044\nstep 44 train_loss 1.4668 val_acc 0.4249\nstep 48 train_loss 1.4678 val_acc 0.4491\nstep 49 train_loss 1.6226 val_acc 0.4305\nstep 50 train_loss 1.3933 val_acc 0.4198\nstep 51 train_loss 1.5437 val_acc 0.4291\nstep 52 train_loss 1.6932 val_acc 0.4381\nstep 53 train_loss 1.6163 val_acc 0.4484\nstep 54 train_loss 1.5608 val_acc 0.4477\nstep 55 train_loss 1.4270 val_acc 0.4372\nstep 56 train_loss 1.5747 val_acc 0.4268\nstep 57 train_loss 1.3577 val_acc 0.4250\nstep 58 train_loss 1.4797 val_acc 0.4284\nstep 59 train_loss 1.5404 val_acc 0.4469\nstep 60 train_loss 1.6386 val_acc 0.4663\nstep 61 train_loss 1.4471 val_acc 0.4803\nstep 62 train_loss 1.5468 val_acc 0.4686\nstep 63 train_loss 1.6797 val_acc 0.4569\nstep 64 train_loss 1.5010 val_acc 0.4610\nstep 65 train_loss 1.5676 val_acc 0.4663\nstep 66 train_loss 1.4183 val_acc 0.4699\nstep 67 train_loss 1.2559 val_acc 0.4795\nstep 68 train_loss 1.4369 val_acc 0.4928\nstep 69 train_loss 1.4872 val_acc 0.4976\nstep 70 train_loss 1.2219 val_acc 0.4795\nstep 71 train_loss 1.3689 val_acc 0.4611\nstep 72 train_loss 1.7552 val_acc 0.4510\nstep 73 train_loss 1.4388 val_acc 0.4557\nstep 74 train_loss 1.4654 val_acc 0.4588\nstep 75 train_loss 1.6704 val_acc 0.4715\nstep 76 train_loss 1.4751 val_acc 0.4867\nstep 77 train_loss 1.3704 val_acc 0.5040\n{\"val_acc\": 0.504, \"steps\": 77}\nval_acc: 0.5040\nsteps: 77\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 76.0,
+  "best_version": "experiment_v6/",
+  "final_version": "experiment_final/"
+}

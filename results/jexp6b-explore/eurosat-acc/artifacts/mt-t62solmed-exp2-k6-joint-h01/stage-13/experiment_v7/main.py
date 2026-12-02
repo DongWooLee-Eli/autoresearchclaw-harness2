@@ -1,0 +1,397 @@
+import copy
+import math
+import random
+from contextlib import nullcontext
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+from torch.utils.data import TensorDataset, random_split
+
+DATA_PATH = "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/agi-harness2/eurosat/data/eurosat32.pt"
+NUM_CLASSES = 10
+EPOCHS = 10
+BATCH_SIZE = 32
+PEAK_LR = 0.00155
+FINAL_LR = 0.00009
+CONTEXT_WEIGHT = 0.60
+TEXTURE_WEIGHT = 0.40
+
+class ChannelAttention(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.reduce = nn.Conv2d(channels, channels // 8, 1)
+        self.expand = nn.Conv2d(channels // 8, channels, 1)
+        nn.init.zeros_(self.expand.weight)
+        nn.init.zeros_(self.expand.bias)
+
+    def forward(self, x):
+        pooled = x.mean(dim=(2, 3), keepdim=True)
+        gates = self.expand(F.silu(self.reduce(pooled))).sigmoid()
+        return x * (2 * gates)
+
+class ResidualBlock(nn.Module):
+    def __init__(self, in_channels, out_channels, attention=False, dilation=1):
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(in_channels, out_channels, 3, padding=1, bias=False),
+            nn.BatchNorm2d(out_channels),
+            nn.SiLU(inplace=True),
+            nn.Conv2d(
+                out_channels,
+                out_channels,
+                3,
+                padding=dilation,
+                dilation=dilation,
+                bias=False,
+            ),
+            nn.BatchNorm2d(out_channels),
+        )
+        self.attention = ChannelAttention(out_channels) if attention else nn.Identity()
+        self.skip = (
+            nn.Identity()
+            if in_channels == out_channels
+            else nn.Sequential(
+                nn.Conv2d(in_channels, out_channels, 1, bias=False),
+                nn.BatchNorm2d(out_channels),
+            )
+        )
+        nn.init.constant_(self.features[-1].weight, 0.2)
+
+    def forward(self, x):
+        return F.silu(self.attention(self.features(x)) + self.skip(x))
+
+class SpatialContext(nn.Module):
+    def __init__(self, channels, heads=5, head_width=32):
+        super().__init__()
+        self.heads = heads
+        self.head_width = head_width
+        inner_width = heads * head_width
+        self.norm = nn.LayerNorm(channels)
+        self.qkv = nn.Linear(channels, 3 * inner_width, bias=False)
+        self.project = nn.Linear(inner_width, channels, bias=False)
+
+    def forward(self, x):
+        batch, channels, height, width = x.shape
+        tokens = x.flatten(2).transpose(1, 2)
+        qkv = self.qkv(self.norm(tokens))
+        qkv = qkv.reshape(batch, height * width, 3, self.heads, self.head_width)
+        query, key, value = qkv.permute(2, 0, 3, 1, 4).unbind(0)
+        context = F.scaled_dot_product_attention(query, key, value)
+        context = context.transpose(1, 2).reshape(batch, height * width, -1)
+        tokens = tokens + 0.2 * self.project(context)
+        return tokens.transpose(1, 2).reshape(batch, channels, height, width)
+
+class SpatialPool(nn.Module):
+    def __init__(self, channels, heads=4, value_width=32):
+        super().__init__()
+        self.heads = heads
+        self.value_width = value_width
+        self.keys = nn.Conv2d(channels, heads, 1)
+        self.values = nn.Conv2d(channels, heads * value_width, 1, bias=False)
+
+    def forward(self, x):
+        weights = self.keys(x).flatten(2).float().softmax(dim=-1)
+        values = self.values(x).reshape(x.size(0), self.heads, self.value_width, -1)
+        return (values.float() * weights.unsqueeze(2)).sum(dim=-1).flatten(1)
+
+class TextureCovariance(nn.Module):
+    def __init__(self, channels, width=16, output_width=96):
+        super().__init__()
+        self.project = nn.Conv2d(channels, width, 1, bias=False)
+        row, col = torch.triu_indices(width, width, offset=1)
+        self.register_buffer("row", row)
+        self.register_buffer("col", col)
+        self.embed = nn.Sequential(
+            nn.LayerNorm(len(row)),
+            nn.Linear(len(row), output_width),
+            nn.SiLU(inplace=True),
+        )
+
+    def forward(self, x):
+        projected = self.project(x).flatten(2).float()
+        centered = projected - projected.mean(dim=2, keepdim=True)
+        normalized = centered * (centered.square().mean(dim=2, keepdim=True) + 1e-4).rsqrt()
+        with torch.autocast(device_type=x.device.type, enabled=False):
+            correlation = normalized.bmm(normalized.transpose(1, 2)) / normalized.size(2)
+        return self.embed(correlation[:, self.row, self.col])
+
+def spatial_statistics(x):
+    variance, mean = torch.var_mean(x.float(), dim=(2, 3), unbiased=False)
+    return torch.cat((mean, (variance + 1e-5).sqrt()), dim=1)
+
+def classifier(in_features, width):
+    return nn.Sequential(
+        nn.LayerNorm(in_features),
+        nn.Linear(in_features, width),
+        nn.SiLU(inplace=True),
+        nn.Dropout(0.17),
+        nn.Linear(width, NUM_CLASSES),
+    )
+
+class CNN(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.stem = nn.Sequential(
+            nn.Conv2d(3, 48, 3, padding=1, bias=False),
+            nn.BatchNorm2d(48),
+            nn.SiLU(inplace=True),
+            ResidualBlock(48, 48),
+            nn.MaxPool2d(2),
+            ResidualBlock(48, 96),
+            ResidualBlock(96, 96),
+            ResidualBlock(96, 96),
+        )
+        self.middle = nn.Sequential(
+            nn.AvgPool2d(2),
+            ResidualBlock(96, 192, attention=True),
+            ResidualBlock(192, 192, attention=True),
+            ResidualBlock(192, 192, attention=True),
+        )
+        self.coarse = nn.Sequential(
+            nn.AvgPool2d(2),
+            ResidualBlock(192, 320, attention=True),
+            ResidualBlock(320, 320, attention=True),
+            SpatialContext(320),
+            ResidualBlock(320, 320, attention=True),
+        )
+        self.texture = nn.Sequential(
+            nn.MaxPool2d(2),
+            ResidualBlock(96, 160, attention=True),
+            ResidualBlock(160, 160, attention=True, dilation=2),
+            ResidualBlock(160, 192, attention=True),
+            ResidualBlock(192, 192, attention=True, dilation=2),
+        )
+
+        self.context_pool = SpatialPool(320)
+        self.texture_pool = SpatialPool(192)
+        self.texture_covariance = TextureCovariance(192)
+        self.context_head = classifier(2 * (96 + 192 + 320) + 128, 384)
+        self.texture_head = classifier(2 * (96 + 192) + 128 + 96, 320)
+        self.auxiliary_head = nn.Sequential(
+            nn.LayerNorm(2 * 192),
+            nn.Linear(2 * 192, NUM_CLASSES),
+        )
+
+    def forward(self, x, training_outputs=False):
+        fine = self.stem(x)
+        middle = self.middle(fine)
+        coarse = self.coarse(middle)
+        texture = self.texture(fine)
+
+        fine_stats = spatial_statistics(fine)
+        middle_stats = spatial_statistics(middle)
+        context_features = torch.cat(
+            (fine_stats, middle_stats, spatial_statistics(coarse), self.context_pool(coarse)),
+            dim=1,
+        )
+        texture_features = torch.cat(
+            (
+                fine_stats,
+                spatial_statistics(texture),
+                self.texture_pool(texture),
+                self.texture_covariance(texture),
+            ),
+            dim=1,
+        )
+        context_logits = self.context_head(context_features).float()
+        texture_logits = self.texture_head(texture_features).float()
+        if training_outputs:
+            return context_logits, texture_logits, self.auxiliary_head(middle_stats).float()
+        return CONTEXT_WEIGHT * context_logits + TEXTURE_WEIGHT * texture_logits
+
+def load_subset(subset, device):
+    indices = torch.as_tensor(subset.indices)
+    images, labels = subset.dataset.tensors
+    return (
+        images.index_select(0, indices).to(device),
+        labels.index_select(0, indices).to(device=device, dtype=torch.long),
+    )
+
+def augment(images, use_affine):
+    batch_size, _, height, width = images.shape
+    device = images.device
+    shape = (batch_size, 1, 1, 1)
+
+    flips = torch.rand((3, batch_size, 1, 1, 1), device=device) < 0.5
+    images = torch.where(flips[0], images.flip(-1), images)
+    images = torch.where(flips[1], images.flip(-2), images)
+    images = torch.where(flips[2], images.transpose(-1, -2), images)
+
+    if use_affine:
+        scale = images.new_empty(batch_size).uniform_(0.82, 1.13)
+        angle = images.new_empty(batch_size).uniform_(-0.20, 0.20)
+        cosine = scale * angle.cos()
+        sine = scale * angle.sin()
+        offset_x, offset_y = images.new_empty((2, batch_size)).uniform_(-0.13, 0.13)
+        affine = torch.stack(
+            (cosine, -sine, offset_x, sine, cosine, offset_y), dim=1
+        ).reshape(batch_size, 2, 3)
+        grid = F.affine_grid(affine, images.shape, align_corners=False)
+        images = F.grid_sample(images, grid, padding_mode="reflection", align_corners=False)
+    else:
+        padded = F.pad(images, (2, 2, 2, 2), mode="reflect")
+        offsets = torch.randint(0, 5, (2, batch_size, 1, 1), device=device)
+        rows = torch.arange(height, device=device)[None, :, None] + offsets[0]
+        cols = torch.arange(width, device=device)[None, None, :] + offsets[1]
+        batch = torch.arange(batch_size, device=device)[:, None, None]
+        images = padded.permute(0, 2, 3, 1)[batch, rows, cols].permute(0, 3, 1, 2)
+
+    contrast = images.new_empty(shape).uniform_(0.87, 1.13)
+    brightness = images.new_empty(shape).uniform_(-0.04, 0.04)
+    color_gain = images.new_empty((batch_size, 3, 1, 1)).uniform_(0.94, 1.06)
+    center = images.mean(dim=(2, 3), keepdim=True)
+    return ((images - center) * contrast + center * color_gain + brightness).clamp_(0, 1)
+
+def blend_batch(images, rng):
+    fraction = rng.betavariate(0.65, 0.65)
+    fraction = max(fraction, 1 - fraction)
+    partners = images.flip(0)
+    if rng.random() < 0.35:
+        return images.lerp(partners, 1 - fraction), fraction
+
+    height, width = images.shape[-2:]
+    side = math.sqrt(1 - fraction)
+    patch_height = max(1, round(height * side))
+    patch_width = max(1, round(width * side))
+    top = rng.randrange(height - patch_height + 1)
+    left = rng.randrange(width - patch_width + 1)
+    rows = slice(top, top + patch_height)
+    cols = slice(left, left + patch_width)
+    images[:, :, rows, cols] = partners[:, :, rows, cols]
+    return images, 1 - (patch_height * patch_width) / (height * width)
+
+def learning_rate(step, total_steps, steps_per_epoch):
+    warmup_steps = steps_per_epoch // 2
+    decay_start = steps_per_epoch
+    if step < warmup_steps:
+        fraction = (step + 1) / warmup_steps
+        return PEAK_LR * (0.15 + 0.85 * fraction)
+    progress = max(0, step - decay_start) / (total_steps - decay_start - 1)
+    return FINAL_LR + (PEAK_LR - FINAL_LR) * (1 + math.cos(math.pi * progress)) / 2
+
+def precision_context(use_bfloat16):
+    if use_bfloat16:
+        return torch.autocast(device_type="cuda", dtype=torch.bfloat16)
+    return nullcontext()
+
+def orientations(images):
+    for view in (images, images.transpose(-1, -2)):
+        yield view
+        yield view.flip(-1)
+        yield view.flip(-2)
+        yield view.flip((-1, -2))
+
+@torch.inference_mode()
+def accuracy(model, images, labels, mean, std, use_bfloat16):
+    model.train(False)
+    correct = torch.zeros((), device=images.device, dtype=torch.long)
+
+    with precision_context(use_bfloat16):
+        for image_batch, label_batch in zip(images.split(160), labels.split(160)):
+            full = (image_batch - mean) / std
+            height, width = full.shape[-2:]
+            crop = F.interpolate(
+                full[:, :, 2:-2, 2:-2],
+                size=(height, width),
+                mode="bilinear",
+                align_corners=False,
+            )
+            shifted = F.pad(full, (1, 1, 1, 1), mode="reflect")[:, :, :height, :width]
+            scores = full.new_zeros((len(full), NUM_CLASSES))
+            for images_at_scale, weight in ((full, 0.72), (crop, 0.18), (shifted, 0.10)):
+                for view in orientations(images_at_scale):
+                    logits = model(view.contiguous(memory_format=torch.channels_last))
+                    scores.add_(logits, alpha=weight / 8)
+
+            correct += (scores.argmax(dim=1) == label_batch).sum()
+
+    return correct.item() / len(labels)
+
+def main():
+    torch.manual_seed(0)
+    rng = random.Random(0)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    use_bfloat16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
+    if device.type == "cuda":
+        torch.set_float32_matmul_precision("high")
+        torch.backends.cudnn.allow_tf32 = True
+
+    x, y = torch.load(DATA_PATH)
+    train, val, _, _ = random_split(
+        TensorDataset(x.float() / 255, y),
+        [5000, 10000, 10000, 2000],
+        generator=torch.Generator().manual_seed(0),
+    )
+    train_images, train_labels = load_subset(train, device)
+    val_images, val_labels = load_subset(val, device)
+    del x, y, train, val, _
+
+    mean = train_images.mean(dim=(0, 2, 3), keepdim=True)
+    std = train_images.std(dim=(0, 2, 3), keepdim=True).clamp_min_(1e-6)
+    train_targets = F.one_hot(train_labels, NUM_CLASSES).float()
+    train_targets.mul_(0.98).add_(0.02 / NUM_CLASSES)
+
+    model = CNN().to(device=device, memory_format=torch.channels_last)
+    averaged_model = copy.deepcopy(model).train(False).requires_grad_(False)
+    parameters = list(model.parameters())
+    optimizer = torch.optim.AdamW(
+        [
+            {"params": [p for p in parameters if p.ndim > 1], "weight_decay": 0.04},
+            {"params": [p for p in parameters if p.ndim <= 1], "weight_decay": 0.0},
+        ],
+        lr=PEAK_LR,
+        fused=device.type == "cuda",
+    )
+    averaged_parameters = list(averaged_model.parameters())
+    statistics = [buffer for buffer in model.buffers() if buffer.is_floating_point()]
+    averaged_statistics = [
+        buffer for buffer in averaged_model.buffers() if buffer.is_floating_point()
+    ]
+
+    steps_per_epoch = math.ceil(len(train_labels) / BATCH_SIZE)
+    total_steps = EPOCHS * steps_per_epoch
+    step = 0
+
+    model.train()
+    for epoch in range(EPOCHS):
+        order = torch.randperm(len(train_labels), device=device)
+        final_epochs = epoch >= EPOCHS - 2
+        affine_probability = 0.24 if final_epochs else 0.40
+        auxiliary_weight = 0.05 if final_epochs else 0.12
+
+        for indices in order.split(BATCH_SIZE):
+            images = augment(train_images[indices], rng.random() < affine_probability)
+            targets = train_targets[indices]
+            if 0 < epoch < EPOCHS - 2 and rng.random() < 0.32:
+                images, fraction = blend_batch(images, rng)
+                targets = targets.lerp(targets.flip(0), 1 - fraction)
+
+            images = ((images - mean) / std).contiguous(memory_format=torch.channels_last)
+            lr = learning_rate(step, total_steps, steps_per_epoch)
+            for group in optimizer.param_groups:
+                group["lr"] = lr
+
+            optimizer.zero_grad(set_to_none=True)
+            with precision_context(use_bfloat16):
+                context, texture, auxiliary = model(images, training_outputs=True)
+            loss = (
+                CONTEXT_WEIGHT * F.cross_entropy(context, targets)
+                + TEXTURE_WEIGHT * F.cross_entropy(texture, targets)
+                + auxiliary_weight * F.cross_entropy(auxiliary, targets)
+            )
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(parameters, 2.0)
+            optimizer.step()
+
+            step += 1
+            with torch.no_grad():
+                weight = max(0.011, 1 / step)
+                torch._foreach_lerp_(averaged_parameters, parameters, weight)
+                torch._foreach_lerp_(averaged_statistics, statistics, weight)
+
+    val_acc = accuracy(averaged_model, val_images, val_labels, mean, std, use_bfloat16)
+    print(f"val_acc: {val_acc:.4f}")
+
+if __name__ == "__main__":
+    main()

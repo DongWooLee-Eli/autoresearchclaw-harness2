@@ -1,0 +1,260 @@
+{
+  "generated": "2026-12-01T18:56:57+00:00",
+  "mode": "sandbox",
+  "metric_key": "steps",
+  "metric_direction": "minimize",
+  "max_iterations_requested": 10,
+  "max_iterations_executed": 10,
+  "baseline_metric": 370.0,
+  "project_files": [
+    "main.py",
+    "model.py"
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "version_dir": "experiment_v1/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 99.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5037,
+          "steps": 99.0
+        },
+        "elapsed_sec": 8.770713514182717,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5037\nsteps: 99\n"
+      }
+    },
+    {
+      "iteration": 2,
+      "version_dir": "experiment_v2/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 101.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5018,
+          "steps": 101.0
+        },
+        "elapsed_sec": 16.397747189737856,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5018\nsteps: 101\n"
+      }
+    },
+    {
+      "iteration": 3,
+      "version_dir": "experiment_v3/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 40.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.512,
+          "steps": 40.0
+        },
+        "elapsed_sec": 7.166781249921769,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5120\nsteps: 40\n"
+      }
+    },
+    {
+      "iteration": 4,
+      "version_dir": "experiment_v4/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 40.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5004,
+          "steps": 40.0
+        },
+        "elapsed_sec": 10.094487640075386,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5004\nsteps: 40\n"
+      }
+    },
+    {
+      "iteration": 5,
+      "version_dir": "experiment_v5/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 42.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5021,
+          "steps": 42.0
+        },
+        "elapsed_sec": 9.63273034710437,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5021\nsteps: 42\n"
+      }
+    },
+    {
+      "iteration": 6,
+      "version_dir": "experiment_v6/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 32.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5176,
+          "steps": 32.0
+        },
+        "elapsed_sec": 11.312492940109223,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5176\nsteps: 32\n"
+      }
+    },
+    {
+      "iteration": 7,
+      "version_dir": "experiment_v7/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 34.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5022,
+          "steps": 34.0
+        },
+        "elapsed_sec": 15.4264489072375,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5022\nsteps: 34\n"
+      }
+    },
+    {
+      "iteration": 8,
+      "version_dir": "experiment_v8/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 26.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5048,
+          "steps": 26.0
+        },
+        "elapsed_sec": 10.931311017367989,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5048\nsteps: 26\n"
+      }
+    },
+    {
+      "iteration": 9,
+      "version_dir": "experiment_v9/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 24.0,
+      "improved": true,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5092,
+          "steps": 24.0
+        },
+        "elapsed_sec": 10.999084679875523,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5092\nsteps: 24\n"
+      }
+    },
+    {
+      "iteration": 10,
+      "version_dir": "experiment_v10/",
+      "files": [
+        "main.py",
+        "model.py"
+      ],
+      "validation_ok": true,
+      "validation_summary": "Code validation: 2 warning(s)",
+      "repaired": false,
+      "metric": 24.0,
+      "improved": false,
+      "sandbox": {
+        "returncode": 0,
+        "metrics": {
+          "val_acc": 0.5108,
+          "steps": 24.0
+        },
+        "elapsed_sec": 10.786105781327933,
+        "timed_out": false,
+        "stderr": "",
+        "stdout": "val_acc: 0.5108\nsteps: 24\n"
+      }
+    }
+  ],
+  "converged": false,
+  "stop_reason": "max_iterations_reached",
+  "best_metric": 24.0,
+  "best_version": "experiment_v9/",
+  "final_version": "experiment_final/"
+}

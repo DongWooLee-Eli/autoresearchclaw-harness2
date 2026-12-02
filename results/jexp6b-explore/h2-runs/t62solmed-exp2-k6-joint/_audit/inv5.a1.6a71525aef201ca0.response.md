@@ -1,0 +1,7 @@
+<notes>
+Updated `context/harness/AGENTS.md` to test whether a promising rewrite changes what another stage needs to do. The agent now compares adapting that stage with further tuning the original change, using a concrete dependency in the code and comparable measurements to decide whether the follow-up is worth a rewrite.
+
+In C3’s third step-minimization run, rewrites 5–6 moved the score from 28 to 27 updates, while validation accuracy at update 10 rose from 0.3509 to 0.3867. Rewrite 7 kept the new model, gave the fixed-feature readouts a separate optimizer schedule, and crossed the threshold at 15 updates. It also changed evaluation cadence, so the result supports the combined follow-up. In C4’s first accuracy run, rewrite 8 followed a model gain by adjusting the batch size, schedule, and averaging together, improving accuracy from 0.8101 to 0.8197. Two further training-side rewrites reached 0.8323 with the same model.
+
+The hypothesis is that checking how other stages use a promising change will surface follow-ups that a small headline gain can obscure. I reopened the edited file and verified that it is the only harness change and remains under the size cap. The pipeline has yet to measure the proposal.
+</notes>

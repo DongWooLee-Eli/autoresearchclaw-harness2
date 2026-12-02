@@ -1,0 +1,5 @@
+<notes>
+- Replaced the generic rewrite instruction in `AGENTS.md` with a trigger for `review-feature-path`. DOM1’s third accuracy run rose from 0.8085 to 0.8247 on rewrite 9 after a model-only change. INV1’s second accuracy run spent rewrites 7–9 adjusting evaluation and averaging, then reached its best score after the model change in rewrite 10. The trigger makes the review available when the agent is choosing a structural change.
+- Added `review-feature-path` to trace which signals reach the prediction head and estimate the cost of changing their routes. Base3’s step-minimization rewrite 10 gave the head direct access to intermediate statistics and lowered the best result from 33 to 30 steps. Base4’s footprint rewrite 8 moved partial feature updates across stages and reduced counted state from 1,422 to 1,318 while improving validation accuracy. Both rewrites bundled changes. The hypothesis is that explicitly comparing feature routes and their costs will surface better candidates than tuning stage sizes alone.
+- Verified that the skill loads and its trigger matches. The pipeline has yet to measure the revised harness.
+</notes>

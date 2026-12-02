@@ -1,0 +1,2 @@
+best params (minimize): 1174.0
+starting code params: 60362.0

@@ -1,0 +1,114 @@
+"""Train on the fixed CIFAR-100 subset and report final validation accuracy."""
+
+import math
+from copy import deepcopy
+
+import torch
+import torchvision
+from torch.nn import functional as F
+from torch.utils.data import random_split
+
+from model import CNN
+
+ROOT = "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/agi-harness2/cifar100/data"
+EPOCHS = 10
+BATCH_SIZE = 64
+
+def load_split(subset, device):
+    images = torch.from_numpy(subset.dataset.data[subset.indices]).to(device)
+    labels = torch.tensor(subset.dataset.targets, dtype=torch.long)
+    return images, labels[subset.indices].to(device)
+
+def normalize(images):
+    return images.permute(0, 3, 1, 2).float().mul_(1.0 / 64).sub_(2.0)
+
+def augment(padded, indices, pixels):
+    size = indices.numel()
+    device = padded.device
+    offsets = torch.randint(0, 9, (2, size, 1, 1), device=device)
+    flip = torch.rand(size, 1, 1, device=device) < 0.5
+    rows = offsets[0] + pixels.view(1, 32, 1)
+    cols = offsets[1] + torch.where(flip, 31 - pixels, pixels)
+    batch = normalize(padded[indices[:, None, None], rows, cols])
+
+    # Mask a small square on a fraction of the training images.
+    centers = torch.randint(0, 32, (2, size, 1, 1), device=device)
+    mask = (
+        ((pixels.view(1, 32, 1) - centers[0]).abs() < 4)
+        & ((pixels.view(1, 1, 32) - centers[1]).abs() < 4)
+        & (torch.rand(size, 1, 1, device=device) < 0.35)
+    )
+    return batch.masked_fill_(mask[:, None], 0.0)
+
+@torch.no_grad()
+def accuracy(model, images, labels, amp):
+    model.eval()
+    correct = torch.zeros((), device=images.device, dtype=torch.long)
+    for x, y in zip(images.split(256), labels.split(256)):
+        x = normalize(x)
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+            logits = model(x).float() + model(x.flip(-1)).float()
+        correct += (logits.argmax(dim=1) == y).sum()
+    return correct.item() / labels.numel()
+
+def main():
+    torch.manual_seed(0)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    amp = device.type == "cuda" and torch.cuda.is_bf16_supported()
+    if device.type == "cuda":
+        torch.backends.cudnn.allow_tf32 = True
+        torch.backends.cuda.matmul.allow_tf32 = True
+
+    full = torchvision.datasets.CIFAR100(root=ROOT, train=True, download=False)
+    train, val, _ = random_split(
+        full, [5000, 10000, 35000], generator=torch.Generator().manual_seed(0)
+    )
+    train_images, train_labels = load_split(train, device)
+    val_images, val_labels = load_split(val, device)
+    padded = F.pad(train_images.permute(0, 3, 1, 2), (4, 4, 4, 4),
+                   mode="reflect").permute(0, 2, 3, 1)
+    pixels = torch.arange(32, device=device)
+
+    model = CNN().to(device=device, memory_format=torch.channels_last)
+    averaged = deepcopy(model).requires_grad_(False)
+    parameters = list(model.parameters())
+    averaged_parameters = list(averaged.parameters())
+    buffers = [buf for buf in model.buffers() if buf.is_floating_point()]
+    averaged_buffers = [buf for buf in averaged.buffers() if buf.is_floating_point()]
+    optimizer = torch.optim.AdamW(parameters, lr=0.0018, weight_decay=0.025)
+
+    steps_per_epoch = math.ceil(train_labels.numel() / BATCH_SIZE)
+    total_steps = EPOCHS * steps_per_epoch
+    warmup = steps_per_epoch
+    step = 0
+    model.train()
+    for _ in range(EPOCHS):
+        order = torch.randperm(train_labels.numel(), device=device)
+        for indices in order.split(BATCH_SIZE):
+            if step < warmup:
+                multiplier = 0.1 + 0.9 * step / warmup
+            else:
+                progress = (step - warmup) / (total_steps - warmup - 1)
+                multiplier = 0.05 + 0.475 * (1.0 + math.cos(math.pi * progress))
+            optimizer.param_groups[0]["lr"] = 0.0018 * multiplier
+
+            x = augment(padded, indices, pixels)
+            optimizer.zero_grad(set_to_none=True)
+            with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+                logits = model(x)
+                loss = F.cross_entropy(logits.float(), train_labels[indices],
+                                       label_smoothing=0.04)
+            loss.backward()
+            optimizer.step()
+
+            with torch.no_grad():
+                weight = max(0.025, 1.0 / (step + 1))
+                torch._foreach_lerp_(averaged_parameters, parameters, weight)
+                torch._foreach_lerp_(averaged_buffers, buffers, weight)
+            step += 1
+
+    val_acc = accuracy(averaged, val_images, val_labels, amp)
+    print(f"val_acc: {val_acc:.4f}")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+<notes>
+Updated `context/harness/AGENTS.md` to make measured resource headroom part of experiment selection. The agent compares the next incremental edit with a rewrite that uses spare capacity to improve the score or restore feasibility. It estimates the added cost from prior runs and leaves room for uncertainty.
+
+In C3’s second footprint run, rewrites 6–10 all missed the quality floor after rewrite 5 established a feasible count of 1,416 elements. All five attempts finished in under 36 seconds against a five-minute limit. In DOM3’s second footprint run, rewrite 8 increased runtime from about 40 to 74 seconds while reducing the count from 946 to 850 and widening the quality margin. C3’s first accuracy run also improved from 0.8094 to 0.8196 as runtime rose from 56 to 98 seconds. Its next two rewrites took longer and scored lower.
+
+The hypothesis is that comparing a specific use of spare capacity with the next incremental edit will surface better feasible rewrites. The observed gains came from combined changes, so the contribution of each change remains uncertain. I reopened the harness and verified that only `AGENTS.md` changed and that it remains within the size cap. The proposal awaits pipeline measurement.
+</notes>

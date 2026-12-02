@@ -1,0 +1,5 @@
+<notes>
+Updated `context/harness/AGENTS.md` to choose rewrites by the size of the remaining opportunity and build on feasible gains. In C1’s first accuracy run, rewrites 4–8 failed to beat 0.7920, then rewrite 9 reached 0.8244 with a larger change to the optimizer and model. In base4’s footprint run, rewrites 8–10 compounded reductions from 1,318 to 984 while clearing the quality floor. The hypothesis is that sizing each rewrite to the opportunity will bring promising changes forward and preserve productive follow-ups.
+
+Added a final check for complete files, changed interfaces, and the requested output. Base4’s footprint rewrite 9 depended on `main.py` calling the new conversion in `model.py` before evaluation and counting. I reopened the edited harness and verified its size and file inventory. The effect on scores awaits pipeline measurement.
+</notes>

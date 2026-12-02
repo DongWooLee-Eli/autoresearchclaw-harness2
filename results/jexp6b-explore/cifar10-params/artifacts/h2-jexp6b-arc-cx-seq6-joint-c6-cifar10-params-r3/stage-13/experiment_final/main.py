@@ -1,0 +1,82 @@
+"""Train on the fixed CIFAR-10 subset and score the final model."""
+
+import json
+
+import torch
+import torch.nn.functional as F
+import torchvision
+from torch.utils.data import DataLoader, random_split
+
+from model import CNN
+
+ROOT = "/data/mingyu/research/codebase/ppanjju/harness2/dongwoo-arc/agi-harness2/cifar10/data"
+EPOCHS = 10
+
+def augment(images):
+    batch_size, _, height, width = images.shape
+    device = images.device
+    pad = 3
+    padded = F.pad(images, (pad, pad, pad, pad), mode="reflect")
+    top, left = torch.randint(2 * pad + 1, (2, batch_size, 1), device=device)
+    rows = torch.arange(height, device=device) + top
+    columns = torch.arange(width, device=device)
+    flip = torch.rand(batch_size, 1, device=device) < 0.5
+    columns = torch.where(flip, width - 1 - columns, columns) + left
+    batch = torch.arange(batch_size, device=device)
+    return padded[batch[:, None, None], :, rows[:, :, None], columns[:, None, :]].permute(0, 3, 1, 2)
+
+@torch.inference_mode()
+def accuracy(model, loader, device):
+    model.eval()
+    correct = 0
+    for images, labels in loader:
+        images = images.to(device)
+        labels = labels.to(device)
+        logits = model(images) + model(images.flip((-1,)))
+        padded = F.pad(images, (1, 1, 1, 1), mode="reflect")
+        upper = padded[:, :, :32, :32]
+        lower = padded[:, :, 2:, 2:]
+        logits += 0.5 * (model(upper) + model(upper.flip((-1,))))
+        logits += 0.5 * (model(lower) + model(lower.flip((-1,))))
+        correct += (logits.argmax(dim=1) == labels).sum().item()
+    return correct / len(loader.dataset)
+
+def main():
+    torch.manual_seed(0)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    full = torchvision.datasets.CIFAR10(
+        root=ROOT, train=True, download=False, transform=torchvision.transforms.ToTensor()
+    )
+    train, val, _ = random_split(
+        full, [5000, 10000, 35000], generator=torch.Generator().manual_seed(0)
+    )
+    train_loader = DataLoader(train, batch_size=32, shuffle=True)
+    val_loader = DataLoader(val, batch_size=256)
+    model = CNN().to(device, memory_format=torch.channels_last)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.006, weight_decay=0.01)
+    scheduler = torch.optim.lr_scheduler.OneCycleLR(
+        optimizer, max_lr=0.006, epochs=EPOCHS, steps_per_epoch=len(train_loader),
+        pct_start=0.15, div_factor=10, final_div_factor=50,
+        cycle_momentum=False,
+    )
+    for epoch in range(EPOCHS):
+        model.train()
+        for images, labels in train_loader:
+            images = augment(images.to(device))
+            labels = labels.to(device)
+            optimizer.zero_grad(set_to_none=True)
+            loss = F.cross_entropy(model(images), labels, label_smoothing=0.04)
+            loss.backward()
+            optimizer.step()
+            scheduler.step()
+        print(f"epoch {epoch} train_loss {loss.item():.4f}")
+
+    model.fuse_for_inference()
+    val_acc = accuracy(model, val_loader, device)
+    n_params = sum(t.numel() for t in model.parameters()) + sum(t.numel() for t in model.buffers())
+    print(json.dumps({"val_acc": round(val_acc, 4), "n_params": n_params}))
+    print(f"val_acc: {val_acc:.4f}")
+    print(f"params: {n_params if val_acc >= 0.50 else 10**9}")
+
+if __name__ == "__main__":
+    main()
